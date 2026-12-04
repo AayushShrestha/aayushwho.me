@@ -3,7 +3,10 @@
 Things only you can do, because they need your logins, accounts or decisions. Tick them off here.
 Added 2026-12-04, when the site was connected to Big Game.
 
-## 1. Connect the site to Big Game (required — until then Tours shows "Nothing on sale")
+## 1. ✅ Connect the site to Big Game (done by Claude, 2026-12-04)
+
+Key "Website (aayushwho.me)" was created in Big Game and set on Vercel (`BIG_GAME_URL`, `BIG_GAME_API_KEY`).
+The steps below are only for **rotating** the key later.
 
 1. Sign in to Big Game: https://control.aayushwho.me → **Settings** → **API keys**.
 2. Create a key named `Website`. **Copy it right away; it's shown only once.**
@@ -42,7 +45,8 @@ Decide who on the team answers bookings, and how quickly. Mark each one "handled
 
 - **Specials images:** all three specials use `mujibaad.png`. Send the real posters.
 - **Videos:** confirm the four YouTube videos in `content.ts` are the ones you want (titles were placeholders).
-- **Merch / pay-per-view:** hidden for now. Say when either is real, and we bring the section back.
+- **Pay-per-view (The Hour):** back on the page, but its price (Rs. 500) and "Watch Now" link (`#`) are placeholders. Send the real link/price, or say if the button should collect "notify me" signups until it's ready.
+- **Merch:** hidden for now. Say when it's real, and we bring the section back.
 - **Tour names:** a special links to its tour when the Big Game tour's name contains the special's title
   (e.g. a tour named "Mujibaad Nepal Tour 2027" links from "Mujibaad").
 
@@ -54,6 +58,6 @@ Decide who on the team answers bookings, and how quickly. Mark each one "handled
 
 ## Already done for you
 
-- Dummy shows, fake view counts, Discord and placeholder links are gone; Merch and PPV hidden.
+- Dummy shows, fake view counts, Discord and placeholder links are gone; Merch hidden.
 - Signups, heckles and bookings go to Big Game (no more lost emails).
 - `contact@aayushwho.me` is no longer shown on the site (it had no mailbox; bookings use the form now).

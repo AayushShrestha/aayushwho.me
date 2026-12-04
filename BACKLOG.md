@@ -48,7 +48,7 @@
 
 ## Epic 6: Stop the damage ✅ (2026-12-04)
 - [x] Remove dummy shows, fake view counts, placeholder Discord/WhatsApp links
-- [x] Hide Merch and PPV (components kept; return when real)
+- [x] Hide Merch (component kept; returns when real). PPV restored at Aayush's request.
 - [x] Remove Discord entirely
 - [x] Replace `/api/subscribe` (wrote to a file Vercel doesn't keep)
 
@@ -62,7 +62,7 @@
 - [x] Popup rules: 30 s / half-way / exit intent, once per 14 days, never for people on the list; `?join` opens it
 - [x] Heckle Box and booking form → `/api/inquiry` → Big Game Inbox
 - [x] Event structured data (schema.org) from live shows
-- [ ] Production: create the key in Big Game → Settings, set env on Vercel (`aayushwho-me`), deploy both
+- [x] Production: key created in Big Game, env set on Vercel (`aayushwho-me`), deployed
 - [ ] Fill `communityContent.whatsapp.inviteUrl` with the real channel link (hidden until then)
 - [ ] Tracked links per placement (`BIG_GAME_LINKS`) so Big Game reports popup vs bar vs contact
 

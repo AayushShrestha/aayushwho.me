@@ -3,6 +3,7 @@ import Tours from "@/components/Tours";
 import Specials from "@/components/Specials";
 import InnerCircleBar from "@/components/InnerCircleBar";
 import Showcase from "@/components/Showcase";
+import PPV from "@/components/PPV";
 import Connectivity from "@/components/Connectivity";
 import SignupDialog from "@/components/SignupDialog";
 import { getSiteFeed, type Show } from "@/lib/biggame";
@@ -81,7 +82,8 @@ export default async function Home() {
       <Specials tours={feed?.tours ?? []} />
       <InnerCircleBar />
       <Showcase />
-      {/* PPV and Merch return when they're real (components kept). */}
+      <PPV />
+      {/* Merch returns when it's real (component kept). */}
       <Connectivity />
       </main>
       <SignupDialog

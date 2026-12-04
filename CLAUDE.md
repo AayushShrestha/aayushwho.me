@@ -66,10 +66,11 @@ public/images/      # Serve images from here (not /images/ root)
 3. `<Tours />` — upcoming show dates
 4. `<InnerCircleBar />` — early-access button (+ WhatsApp channel when its URL is set)
 5. `<Showcase />` — YouTube videos + podcasts
-6. `<Connectivity />` — Inner Circle, Heckle Box, socials, booking form
-7. `<SignupDialog />` — the early-access popup (open from anywhere with `openSignup(placement)`)
+6. `<PPV />` — pay-per-view special (price/link still placeholders)
+7. `<Connectivity />` — Inner Circle, Heckle Box, socials, booking form
+8. `<SignupDialog />` — the early-access popup (open from anywhere with `openSignup(placement)`)
 
-`<PPV />` and `<Merch />` are hidden until they're real (components kept).
+`<Merch />` is hidden until it's real (component kept).
 
 **`Bio.tsx` exists but is NOT used in page.tsx yet.**
 
