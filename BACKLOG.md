@@ -1,5 +1,7 @@
 # BACKLOG
 
+> Things only Aayush can do (keys, env vars, content, decisions): see `OWNER_TODO.md`.
+
 ---
 
 ## Epic 1: Hero CTA ✅
