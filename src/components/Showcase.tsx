@@ -48,7 +48,6 @@ export default function Showcase() {
            <h3 className="font-heading text-3xl text-club-gray-light uppercase tracking-wide">
              {activeVideo.title}
            </h3>
-           <p className="text-club-red font-serif tracking-widest uppercase text-sm">{activeVideo.views} Views</p>
         </div>
 
         {/* Thumbnails Grid */}

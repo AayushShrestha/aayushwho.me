@@ -1,5 +1,7 @@
 # BACKLOG
 
+> Things only Aayush can do (keys, env vars, content, decisions): see `OWNER_TODO.md`.
+
 ---
 
 ## Epic 1: Hero CTA ✅
@@ -44,16 +46,50 @@
 
 ---
 
+## Epic 6: Stop the damage ✅ (2026-12-04)
+- [x] Remove dummy shows, fake view counts, placeholder Discord/WhatsApp links
+- [x] Hide Merch and PPV (components kept; return when real)
+- [x] Remove Discord entirely
+- [x] Replace `/api/subscribe` (wrote to a file Vercel doesn't keep)
+
+---
+
+## Epic 7: Big Game connection ✅ (2026-12-04, Big Game decision 0059)
+- [x] `src/lib/biggame.ts`: server-side client (`BIG_GAME_URL`, `BIG_GAME_API_KEY`), feed cached 5 min
+- [x] Tours from Big Game: live badges, tickets open Big Game checkout, first 8 + "See all dates"
+- [x] Specials link to their Big Game tour when dates are on sale
+- [x] Early-access signup (popup + Inner Circle bar + Contact) → `/api/signup` → Big Game, same fields/consent as the app
+- [x] Popup rules: 30 s / half-way / exit intent, once per 14 days, never for people on the list; `?join` opens it
+- [x] Heckle Box and booking form → `/api/inquiry` → Big Game Inbox
+- [x] Event structured data (schema.org) from live shows
+- [ ] Production: create the key in Big Game → Settings, set env on Vercel (`aayushwho-me`), deploy both
+- [ ] Fill `communityContent.whatsapp.inviteUrl` with the real channel link (hidden until then)
+- [ ] Tracked links per placement (`BIG_GAME_LINKS`) so Big Game reports popup vs bar vs contact
+
+---
+
+## Epic 8: Growth (next)
+- [ ] City/region interest pages (`/australia`, `/uae`, `/usa`): signup with country preset + public fan counter
+- [ ] Short memorable redirects for videos and stage: `/tickets`, `/ask`, `/tour`, `/join`
+- [ ] Booking/press page for promoters with real audience numbers by country (from Big Game)
+- [ ] YouTube section from the channel's RSS feed (latest uploads, no maintenance, no invented numbers)
+- [ ] Podcast "send a question" form → Inbox (kind: question)
+- [ ] Web analytics (Vercel Web Analytics) to measure visits and popup conversion
+- [ ] Performance: move static sections to Server Components; measure LCP/JS before/after
+- [ ] Merch "Notify me" (demand signal) when merch is close
+
+---
+
 ## Backlog (Future)
 
 ### Community
-- [ ] Integrate email newsletter with an ESP (Beehiiv recommended) — replace `/api/subscribe` filesystem approach before Vercel deploy
-- [ ] Add Heckle Box form submission handler (currently `onSubmit` is no-op)
+- [x] ~~Integrate email newsletter with an ESP~~ → signups go to Big Game (Epic 7)
+- [x] ~~Heckle Box handler~~ → Big Game Inbox (Epic 7)
 
 ### Content
 - [ ] Replace placeholder images in Specials section (all three use `mujibaad.png`)
 - [ ] Add real merch product images and links
-- [ ] Update `upcomingShows` data with real ticket links when available
+- [x] ~~Update `upcomingShows`~~ → shows come from Big Game (Epic 7)
 - [ ] Verify YouTube video IDs are the correct public videos
 
 ### Pages
@@ -62,5 +98,5 @@
 
 ### SEO & Performance
 - [ ] Add `metadata` export to `layout.tsx` (title, description, og:image)
-- [ ] Add structured data (JSON-LD) for events (upcoming shows)
+- [x] Add structured data (JSON-LD) for events (upcoming shows)
 - [ ] Audit image sizes and add proper `sizes` props to all `<Image>` components

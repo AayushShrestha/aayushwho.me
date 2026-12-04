@@ -50,7 +50,9 @@ public/images/      # Serve images from here (not /images/ root)
 
 ## Key Conventions
 
-- All content data (videos, shows, merch, specials) lives in `src/data/content.ts` — never hardcode content in components
+- **Shows, tours, signups and messages come from Big Game** (Aayush's ticketing/audience app, sibling folder `Project Kul`, its decision 0059) via `src/lib/biggame.ts`. Server-side only; env `BIG_GAME_URL`, `BIG_GAME_API_KEY` (see `.env.example`). Never put shows in `content.ts` again.
+- Lead forms post to this site's `/api/signup` and `/api/inquiry`, which forward to Big Game with the visitor's IP (for rate limiting). The signup form shows Big Game's consent text and sends its version; don't hardcode consent wording.
+- Editorial content (videos, specials copy, socials) lives in `src/data/content.ts` — never hardcode content in components
 - One component per section, named after the section (e.g., `Tours.tsx`)
 - Components use `motion` from framer-motion for animations
 - Images served from `/public/images/` — use Next.js `<Image>` component
@@ -62,18 +64,18 @@ public/images/      # Serve images from here (not /images/ root)
 1. `<Hero />` — full-viewport hero with title
 2. `<Specials />` — current stand-up specials (Mujibaad, Dark Dirty Dangerous, Gender In.Equality)
 3. `<Tours />` — upcoming show dates
-4. `<PPV />` — pay-per-view special
+4. `<InnerCircleBar />` — early-access button (+ WhatsApp channel when its URL is set)
 5. `<Showcase />` — YouTube videos + podcasts
-6. `<Merch />` — merchandise
-7. `<Connectivity />` — heckle box form + social links
+6. `<Connectivity />` — Inner Circle, Heckle Box, socials, booking form
+7. `<SignupDialog />` — the early-access popup (open from anywhere with `openSignup(placement)`)
+
+`<PPV />` and `<Merch />` are hidden until they're real (components kept).
 
 **`Bio.tsx` exists but is NOT used in page.tsx yet.**
 
 ## What Is Not Yet Implemented
 
-- Backend for the "Heckle Box" contact form
 - Merch purchase flow / cart
-- Ticket purchase integration
 - PPV payment system
 - Other pages (tech work, writing, direction)
 
