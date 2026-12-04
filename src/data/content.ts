@@ -20,11 +20,9 @@ export const socialLinks = [
 ];
 
 export const communityContent = {
-  discord: {
-    inviteUrl: "https://discord.gg/PLACEHOLDER", // owner to fill in
-  },
   whatsapp: {
-    inviteUrl: "https://wa.me/PLACEHOLDER", // owner to fill in
+    // The WhatsApp channel link. Hidden on the site until it's filled in.
+    inviteUrl: null as string | null,
   },
 };
 
@@ -63,31 +61,25 @@ export const sectionCopy = {
     heckleHeading: "THE HECKLE BOX",
     heckleSubheading: "Leave a joke, a burn, or a genuine question. Might use it on stage. Might not. Fifty-fifty.",
     heckleSubmit: "Drop the Mic",
+    heckleThanks: "Received. No promises.",
     connectHeading: "CONNECT",
     bookingHeading: "For Bookings",
-    bookingSubheading: "Stand-up gigs, writing rooms, corporate events. Reach out directly.",
+    bookingSubheading: "Stand-up gigs, tours abroad, writing rooms, corporate events. Tell me what you have in mind.",
+    bookingCta: "Book Aayush",
   },
   community: {
     heading: "THE INNER",
     headingAccent: "CIRCLE",
     subheading: "The closer you get, the better it gets. Pick your level of involvement.",
-    discord: {
-      title: "The Discord",
-      description: "Where the actual conversations happen. Bits, politics, very bad takes. You'll fit right in.",
-      cta: "Join the Server",
-    },
     whatsapp: {
-      title: "Broadcast List",
-      description: "Show dates before the general public sees them. Nothing else. No spam.",
-      cta: "Get on the List",
+      title: "WhatsApp Channel",
+      description: "News, clips and the odd bad take, straight to WhatsApp.",
+      cta: "Follow",
     },
-    newsletter: {
-      title: "The Newsletter",
-      description: "One email when there's something worth saying. Not a weekly digest of filler.",
-      cta: "Subscribe",
-      placeholder: "your@email.com",
-      successMessage: "You're in.",
-      errorMessage: "Something broke. Try again.",
+    list: {
+      title: "The Early-Access List",
+      description: "Tickets 48 hours before everyone else, and a heads-up when I'm in your city. Nepal or anywhere else.",
+      cta: "Get Early Access",
     },
   },
 };
@@ -96,22 +88,18 @@ export const standUpVideos = [
   {
     id: "sR1lFN8sDu4",
     title: "If Everyone in Kathmandu Were Newar",
-    views: "1.2M",
   },
   {
     id: "LItBaAg30Y4",
     title: "Engineering to Comedy",
-    views: "850K",
   },
   {
     id: "CfoJIRe4igk",
     title: "Why Nepal's Politics is a Joke",
-    views: "600K",
   },
   {
     id: "HQizLwG1kK4",
     title: "Growing Up in Kathmandu",
-    views: "450K",
   }
 ];
 
@@ -143,36 +131,6 @@ export const specialsList = [
     title: "Gender In.Equality",
     description: "A Double Headliner Stand-up Special performed alongside Yozana Magar, dissecting the gender dynamics of modern Nepal.",
     imagePath: "/images/mujibaad.png",
-  }
-];
-
-export const upcomingShows = [
-  {
-    id: 1,
-    date: "May 15, 2026",
-    showName: "Mujibaad",
-    venue: "Kathmandu Comedy Club",
-    city: "Kathmandu",
-    ticketLink: "https://khalti.com", // Example link
-    status: "Available"
-  },
-  {
-    id: 2,
-    date: "May 22, 2026",
-    showName: "Dark, Dirty, and Dangerous",
-    venue: "Pokhara City Hall",
-    city: "Pokhara",
-    ticketLink: "https://ticketsanjal.com",
-    status: "Selling Fast"
-  },
-  {
-    id: 3,
-    date: "Jun 05, 2026",
-    showName: "Gender In.Equality",
-    venue: "Brisbane Comedy Festival",
-    city: "Brisbane",
-    ticketLink: "https://kgarira.com",
-    status: "Sold Out"
   }
 ];
 

@@ -1,9 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { upcomingShows, sectionCopy } from "@/data/content";
+import { sectionCopy } from "@/data/content";
+import type { Show } from "@/lib/biggame";
+import { openSignup } from "./SignupDialog";
 
-export default function Tours() {
+const fmtDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kathmandu",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
+
+const withPlacement = (url: string) => `${url}${url.includes("?") ? "&" : "?"}utm_content=tours`;
+
+/** Shows come from Big Game (on sale only, with live badges); tickets open its checkout. */
+const MAX = 8;
+
+export default function Tours({ shows: all, allUrl }: { shows: Show[]; allUrl: string | null }) {
+  const shows = all.slice(0, MAX);
   return (
     <section id="tours" className="relative w-full py-24 md:py-32 bg-club-black overflow-hidden border-t border-club-blue/20">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
@@ -24,7 +40,7 @@ export default function Tours() {
 
         {/* Tour List Layout */}
         <div className="flex flex-col border-t border-club-gray">
-          {upcomingShows.map((show, idx) => (
+          {shows.map((show, idx) => (
             <motion.div
               key={show.id}
               initial={{ opacity: 0, x: -20 }}
@@ -36,17 +52,15 @@ export default function Tours() {
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-12 w-full md:w-auto mb-4 md:mb-0">
                 {/* Date */}
                 <div className="w-40">
-                  <span className="font-heading text-xl text-club-red tracking-wider">{show.date}</span>
+                  <span className="font-heading text-xl text-club-red tracking-wider">{fmtDate(show.startsAt)}</span>
                 </div>
                 {/* Location */}
                 <div className="flex flex-col">
-                  {show.showName && (
-                    <span className="text-2xl md:text-3xl text-club-red font-heading tracking-widest uppercase mb-1">
-                      {show.showName}
-                    </span>
-                  )}
+                  <span className="text-2xl md:text-3xl text-club-red font-heading tracking-widest uppercase mb-1">
+                    {show.tour?.name ?? show.title}
+                  </span>
                   <span className="text-lg md:text-xl font-serif text-club-gray-light font-bold">
-                    {show.city}
+                    {show.city ?? show.venue}
                   </span>
                   <span className="text-club-gray-light/50 font-light mt-1">
                     {show.venue}
@@ -56,17 +70,17 @@ export default function Tours() {
 
               {/* Action Button */}
               <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mt-6 md:mt-0 w-full md:w-auto">
-                {show.status === "Selling Fast" && (
+                {show.buyable && show.badge && (
                   <span className="text-club-blue uppercase tracking-widest text-xs font-bold animate-pulse">
-                    Selling Fast
+                    {show.badge.text}
                   </span>
                 )}
-                {show.status === "Sold Out" ? (
+                {!show.buyable || !show.url ? (
                   <button disabled className="w-full md:w-auto px-8 py-4 md:py-3 border border-club-gray-light/20 text-club-gray-light/40 font-heading uppercase tracking-widest cursor-not-allowed">
-                    Sold Out
+                    {show.badge?.text ?? "Sold Out"}
                   </button>
                 ) : (
-                  <a href={show.ticketLink} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto text-center px-8 py-4 md:py-3 bg-club-red hover:bg-club-red-dark text-white font-heading uppercase tracking-widest transition-colors shadow-lg shadow-club-black">
+                  <a href={withPlacement(show.url)} className="w-full md:w-auto text-center px-8 py-4 md:py-3 bg-club-red hover:bg-club-red-dark text-white font-heading uppercase tracking-widest transition-colors shadow-lg shadow-club-black">
                     Tickets
                   </a>
                 )}
@@ -75,9 +89,26 @@ export default function Tours() {
           ))}
         </div>
         
-        {upcomingShows.length === 0 && (
-          <div className="text-center py-20 text-club-gray-light/40 italic text-xl">
-            Nothing scheduled right now. Get on the list and you&apos;ll hear it first.
+        {all.length > MAX && allUrl && (
+          <div className="mt-8 text-center">
+            <a href={`${allUrl}/shows?utm_source=website&utm_medium=artist-site&utm_content=tours-all`} className="font-heading uppercase tracking-widest text-club-red hover:text-white transition-colors">
+              See all {all.length} dates →
+            </a>
+          </div>
+        )}
+
+        {shows.length === 0 && (
+          <div className="text-center py-20 space-y-6">
+            <p className="text-club-gray-light/40 italic text-xl">
+              Nothing on sale right now. Get on the list and you&apos;ll hear it first.
+            </p>
+            <button
+              type="button"
+              onClick={() => openSignup("tours-empty")}
+              className="px-8 py-4 bg-club-red hover:bg-club-red-dark text-white font-heading uppercase tracking-widest transition-colors"
+            >
+              Get Early Access
+            </button>
           </div>
         )}
 

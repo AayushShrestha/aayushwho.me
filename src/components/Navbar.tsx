@@ -22,7 +22,6 @@ export default function Navbar() {
     { name: "The Hour", href: "#specials" },
     { name: "Watch", href: "#showcase" },
     { name: "Inner Circle", href: "#contact" },
-    { name: "Merch", href: "#merch" },
   ];
 
   return (

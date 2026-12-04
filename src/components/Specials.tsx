@@ -3,8 +3,15 @@
 import { motion } from "framer-motion";
 import { specialsList, sectionCopy } from "@/data/content";
 import Image from "next/image";
+import type { Tour } from "@/lib/biggame";
 
-export default function Specials() {
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** A special links to its Big Game tour (matched by name) when it has dates on sale. */
+const tourFor = (title: string, tours: Tour[]) =>
+  tours.find((t) => [t.name, t.showTitle].some((n) => norm(n).includes(norm(title))));
+
+export default function Specials({ tours = [] }: { tours?: Tour[] }) {
   return (
     <section id="specials" className="relative w-full py-16 md:py-24 bg-club-black border-t border-club-blue/20">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
@@ -60,6 +67,17 @@ export default function Specials() {
                 <p className="text-base lg:text-lg font-light text-club-gray-light/80 leading-relaxed italic">
                   &quot;{special.description}&quot;
                 </p>
+                {(() => {
+                  const t = tourFor(special.title, tours);
+                  return t?.url ? (
+                    <a
+                      href={`${t.url}&utm_content=specials`}
+                      className="font-heading uppercase tracking-widest text-sm text-club-red hover:text-white transition-colors"
+                    >
+                      {t.upcomingDates} {t.upcomingDates === 1 ? "date" : "dates"} on sale →
+                    </a>
+                  ) : null;
+                })()}
               </div>
             </motion.div>
           ))}
