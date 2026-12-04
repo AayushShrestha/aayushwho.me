@@ -2,11 +2,11 @@ export const heroContent = {
   tagline: "Honest stand-up comedy from Kathmandu.",
   taglineAccent: "Three live shows. One seat with your name on it.",
   primaryCTA: {
-    label: "Explore Next Shows",
+    label: "Explore Upcoming Shows",
     href: "#tours",
   },
   secondaryCTA: {
-    label: "Watch My Work",
+    label: "Stand Up Videos",
     href: "#showcase",
   },
 };
