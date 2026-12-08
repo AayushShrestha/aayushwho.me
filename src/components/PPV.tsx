@@ -3,12 +3,16 @@
 import { motion } from "framer-motion";
 import { ppvSpecials, sectionCopy } from "@/data/content";
 import Image from "next/image";
+import { openSignup } from "./SignupDialog";
+
+const ctaClass =
+  "px-10 py-5 bg-[#8a0303] hover:bg-club-blue text-white font-heading text-lg uppercase tracking-widest transition-colors w-full sm:w-auto text-center shadow-lg transform hover:scale-105";
 
 export default function PPV() {
   const ppv = ppvSpecials[0];
 
   return (
-    <section className="relative w-full py-16 md:py-32 bg-[#4a0101] border-y-4 border-club-black overflow-hidden bg-noise">
+    <section id="the-hour" className="relative w-full scroll-mt-20 py-16 md:py-32 bg-[#4a0101] border-y-4 border-club-black overflow-hidden bg-noise">
       <div className="absolute inset-0 bg-club-black/50 mix-blend-overlay"></div>
       <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
         <motion.div 
@@ -44,10 +48,18 @@ export default function PPV() {
             </p>
             
             <div className="pt-8 flex flex-col sm:flex-row items-center gap-6">
-              <span className="text-4xl font-serif text-white font-bold tracking-tight">{ppv.price}</span>
-              <a href={ppv.link} className="px-10 py-5 bg-[#8a0303] hover:bg-club-blue text-white font-heading text-lg uppercase tracking-widest transition-colors w-full sm:w-auto text-center shadow-lg transform hover:scale-105">
-                {sectionCopy.ppv.cta}
-              </a>
+              {ppv.link ? (
+                <>
+                  <span className="text-4xl font-serif text-white font-bold tracking-tight">{ppv.price}</span>
+                  <a href={ppv.link} className={ctaClass}>
+                    {sectionCopy.ppv.cta}
+                  </a>
+                </>
+              ) : (
+                <button type="button" onClick={() => openSignup("ppv")} className={ctaClass}>
+                  {sectionCopy.ppv.notifyCta}
+                </button>
+              )}
             </div>
           </div>
         </motion.div>

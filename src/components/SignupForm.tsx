@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { SignupSettings } from "@/lib/biggame";
 import { Field, Honeypot, Input, Select, submitClass } from "./fields";
+import { signupCopy, signupReward } from "@/data/content";
 
 const OTHER = "other";
 
@@ -66,11 +67,23 @@ export default function SignupForm({
     return (
       <div className="space-y-4" role="status">
         <p className="font-heading text-3xl uppercase text-club-gray-light">
-          You&apos;re <span className="text-club-red">in.</span>
+          {signupCopy.doneHeading} <span className="text-club-red">{signupCopy.doneHeadingAccent}</span>
         </p>
-        <p className="text-club-gray-light/70 font-light">
-          You&apos;ll get tickets before everyone else, and I&apos;ll tell you when I&apos;m in your city. Check your email.
-        </p>
+        <p className="text-club-gray-light/70 font-light">{signupCopy.doneBody}</p>
+        {signupReward.videoId && (
+          <div className="space-y-2 border-t border-club-blue/20 pt-4">
+            <p className="font-heading uppercase tracking-widest text-sm text-club-red">{signupReward.doneHeading}</p>
+            <div className="aspect-video w-full bg-club-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${signupReward.videoId}?rel=0&modestbranding=1`}
+                title="A bit that never went online"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
+          </div>
+        )}
         {referralUrl && (
           <div className="space-y-2 border-t border-club-blue/20 pt-4">
             <p className="text-sm text-club-gray-light/70">Bring your friends. Share your link:</p>
@@ -84,6 +97,14 @@ export default function SignupForm({
                 Copy
               </button>
             </div>
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(`Get tickets to Aayush Shrestha's shows before everyone else: ${referralUrl}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-green-600 hover:bg-green-500 text-white font-heading uppercase tracking-widest text-xs transition-colors"
+            >
+              Share on WhatsApp
+            </a>
           </div>
         )}
       </div>
@@ -137,7 +158,7 @@ export default function SignupForm({
       {errors.consent && <p className="text-xs text-red-400" role="alert">{errors.consent}</p>}
       {errors.form && <p className="text-sm text-red-400" role="alert">{errors.form}</p>}
       <button type="submit" disabled={pending} className={submitClass}>
-        {pending ? "Sending…" : "Get early access"}
+        {pending ? "Sending…" : signupCopy.submit}
       </button>
     </form>
   );

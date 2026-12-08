@@ -6,7 +6,7 @@ import Showcase from "@/components/Showcase";
 import PPV from "@/components/PPV";
 import Connectivity from "@/components/Connectivity";
 import SignupDialog from "@/components/SignupDialog";
-import { getSiteFeed, type Show } from "@/lib/biggame";
+import { getSiteFeed, type Show, type SiteFeed } from "@/lib/biggame";
 
 // Shows come from Big Game; the page is rebuilt at most every 5 minutes.
 export const revalidate = 300;
@@ -61,6 +61,15 @@ const jsonLd = {
   ],
 };
 
+/** What the hero announces: the first tour with dates on sale, else the next buyable show. */
+function onSale(feed: SiteFeed | null) {
+  const tour = feed?.tours.find((t) => t.upcomingDates > 0 && t.url);
+  if (tour?.url) return { name: tour.name, url: `${tour.url}&utm_content=hero` };
+  const show = feed?.shows.find((s) => s.buyable && s.url);
+  if (show?.url) return { name: show.tour?.name ?? show.title, url: `${show.url}&utm_content=hero` };
+  return null;
+}
+
 export default async function Home() {
   const feed = await getSiteFeed();
   const shows = feed?.shows ?? [];
@@ -77,7 +86,7 @@ export default async function Home() {
         />
       )}
       <main className="flex min-h-dvh flex-col items-center bg-club-black selection:bg-club-red selection:text-white relative z-10 w-full">
-      <Hero />
+      <Hero onSale={onSale(feed)} />
       <Tours shows={shows} allUrl={feed?.org.publicUrl ?? null} />
       <Specials tours={feed?.tours ?? []} />
       <InnerCircleBar />

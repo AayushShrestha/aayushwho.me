@@ -83,7 +83,7 @@ public/images/      # Serve images from here (not /images/ root)
 ## Dev Commands
 
 ```bash
-npm run dev    # http://localhost:3000
+npm run dev    # http://localhost:3030 (fixed: other apps use 3000)
 npm run build
 npm run lint
 ```

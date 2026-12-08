@@ -4,6 +4,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { standUpVideos, podcasts, sectionCopy } from "@/data/content";
 import Image from "next/image";
+import { openSignup } from "./SignupDialog";
+
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 0 });
+const viewsLabel = (n: number) => `${compact.format(n)} views`;
 
 export default function Showcase() {
   const [activeVideo, setActiveVideo] = useState(standUpVideos[0]);
@@ -44,10 +48,23 @@ export default function Showcase() {
             ></iframe>
         </motion.div>
 
-        <div className="mb-8">
-           <h3 className="font-heading text-3xl text-club-gray-light uppercase tracking-wide">
-             {activeVideo.title}
-           </h3>
+        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+           <div>
+             <h3 className="font-heading text-3xl text-club-gray-light uppercase tracking-wide">
+               {activeVideo.title}
+             </h3>
+             <p className="mt-1 text-sm text-club-gray-light/50">{viewsLabel(activeVideo.views)}</p>
+           </div>
+           <div className="flex items-center gap-4 shrink-0">
+             <span className="text-club-gray-light/60 font-light italic">{sectionCopy.showcase.afterVideo}</span>
+             <button
+               type="button"
+               onClick={() => openSignup("showcase")}
+               className="px-5 py-3 bg-club-red text-white font-heading uppercase tracking-widest text-xs hover:bg-club-red-dark transition-colors"
+             >
+               {sectionCopy.showcase.afterVideoCta}
+             </button>
+           </div>
         </div>
 
         {/* Thumbnails Grid */}
@@ -73,6 +90,9 @@ export default function Showcase() {
                  sizes="(max-width: 768px) 50vw, 25vw" 
               />
               <div className="absolute inset-0 bg-club-black/20 hover:bg-transparent transition-colors"></div>
+              <span className="absolute bottom-1.5 right-1.5 bg-club-black/80 px-1.5 py-0.5 font-heading text-[10px] uppercase tracking-widest text-white">
+                {viewsLabel(video.views)}
+              </span>
               
               {/* Overlay Play Icon */}
               {activeVideo.id !== video.id && (
@@ -116,7 +136,7 @@ export default function Showcase() {
                className="group flex flex-col focus:outline-none"
              >
                 <div className="w-full aspect-video bg-club-gray relative overflow-hidden mb-4 border-2 border-club-blue/10 group-hover:border-club-red transition-all shadow-lg">
-                   <Image src={`https://img.youtube.com/vi/${pod.id}/hqdefault.jpg`} alt={pod.title} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                   <Image src={`https://img.youtube.com/vi/${pod.id}/hqdefault.jpg`} alt={pod.title} fill sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw" className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                    <div className="absolute inset-0 bg-club-black/40 group-hover:bg-transparent transition-colors"></div>
                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
                      <div className="w-14 h-14 bg-club-red text-white flex items-center justify-center rounded-full shadow-lg shadow-club-black">

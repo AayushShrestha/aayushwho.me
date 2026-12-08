@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { openSignup } from "./SignupDialog";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,7 +20,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Tours", href: "#tours" },
-    { name: "The Hour", href: "#specials" },
+    { name: "Specials", href: "#specials" },
+    { name: "The Hour", href: "#the-hour" },
     { name: "Watch", href: "#showcase" },
     { name: "Inner Circle", href: "#contact" },
   ];
@@ -42,17 +44,24 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-8 font-heading text-sm uppercase tracking-widest text-club-gray-light">
+          <div className="hidden lg:flex items-center gap-8 font-heading text-sm uppercase tracking-widest text-club-gray-light">
             {navLinks.map((item) => (
               <Link key={item.name} href={item.href} className="hover:text-club-red hover:drop-shadow-[0_0_12px_rgba(138,3,3,0.8)] hover:scale-110 transition-all duration-300">
                 {item.name}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => openSignup("nav")}
+              className="px-5 py-2.5 bg-club-red text-white hover:bg-club-red-dark transition-colors"
+            >
+              Get Early Access
+            </button>
           </div>
 
           {/* Hamburger Menu Toggle (Mobile) */}
           <button 
-            className="md:hidden z-50 relative p-2 focus:outline-none text-club-gray-light hover:text-club-red transition-colors"
+            className="lg:hidden z-50 relative p-2 focus:outline-none text-club-gray-light hover:text-club-red transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <span className="sr-only">Toggle mobile menu</span>
@@ -94,6 +103,22 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * navLinks.length }}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openSignup("nav");
+                  }}
+                  className="px-8 py-4 bg-club-red text-white text-2xl hover:bg-club-red-dark transition-colors"
+                >
+                  Get Early Access
+                </button>
+              </motion.div>
             </div>
           </motion.div>
         )}

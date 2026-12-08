@@ -30,10 +30,12 @@ The WhatsApp buttons are hidden until there's a real link.
 Big Game can show popup vs bar vs contact section vs video links separately.
 
 1. Big Game → **Links** → create one link per placement, destination **signup page**, channel "website":
-   `Website popup`, `Website bar`, `Website contact`, `Website no-shows`, `Website ?join link`.
+   `Website popup`, `Website bar`, `Website contact`, `Website no-shows`, `Website ?join link`,
+   `Website hero`, `Website nav`, `Website no-city`, `Website specials`,
+   `Website after video`, `Website PPV notify`, `Website after heckle`.
 2. Copy each link's code (the 8 characters after `/s/`).
 3. In Vercel (aayushwho-me), add:
-   `BIG_GAME_LINKS` = `{"popup":"CODE","bar":"CODE","contact":"CODE","tours-empty":"CODE","join-link":"CODE"}`
+   `BIG_GAME_LINKS` = `{"popup":"CODE","bar":"CODE","contact":"CODE","tours-empty":"CODE","join-link":"CODE","hero":"CODE","nav":"CODE","no-city":"CODE","specials":"CODE","showcase":"CODE","ppv":"CODE","heckle":"CODE"}`
 4. Redeploy.
 
 ## 4. Check the Inbox regularly
@@ -44,7 +46,6 @@ Decide who on the team answers bookings, and how quickly. Mark each one "handled
 ## 5. Content still to supply
 
 - **Specials images:** all three specials use `mujibaad.png`. Send the real posters.
-- **Videos:** confirm the four YouTube videos in `content.ts` are the ones you want (titles were placeholders).
 - **Pay-per-view (The Hour):** back on the page, but its price (Rs. 500) and "Watch Now" link (`#`) are placeholders. Send the real link/price, or say if the button should collect "notify me" signups until it's ready.
 - **Merch:** hidden for now. Say when it's real, and we bring the section back.
 - **Tour names:** a special links to its tour when the Big Game tour's name contains the special's title

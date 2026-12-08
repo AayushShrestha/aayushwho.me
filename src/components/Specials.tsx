@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { specialsList, sectionCopy } from "@/data/content";
 import Image from "next/image";
 import type { Tour } from "@/lib/biggame";
+import { openSignup } from "./SignupDialog";
 
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -32,7 +33,9 @@ export default function Specials({ tours = [] }: { tours?: Tour[] }) {
 
         {/* Horizontal Layout (Grid for desktop, stack/scroll for mobile) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-          {specialsList.map((special, idx) => (
+          {specialsList.map((special, idx) => {
+            const t = tourFor(special.title, tours);
+            return (
             <motion.div 
               key={special.title} 
               initial={{ opacity: 0, y: 30 }}
@@ -53,9 +56,11 @@ export default function Specials({ tours = [] }: { tours?: Tour[] }) {
                   fill
                   className="object-cover object-center grayscale contrast-125 mix-blend-screen group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
                 />
-                <div className="absolute top-4 left-4 bg-club-red text-white font-heading px-3 py-1 uppercase tracking-widest text-sm z-20 shadow-lg shadow-club-black/50 rotate-[-3deg]">
-                  Live
-                </div>
+                {t?.url && (
+                  <div className="absolute top-4 left-4 bg-club-red text-white font-heading px-3 py-1 uppercase tracking-widest text-sm z-20 shadow-lg shadow-club-black/50 rotate-[-3deg]">
+                    On Sale
+                  </div>
+                )}
               </div>
 
               {/* Description */}
@@ -67,20 +72,26 @@ export default function Specials({ tours = [] }: { tours?: Tour[] }) {
                 <p className="text-base lg:text-lg font-light text-club-gray-light/80 leading-relaxed italic">
                   &quot;{special.description}&quot;
                 </p>
-                {(() => {
-                  const t = tourFor(special.title, tours);
-                  return t?.url ? (
-                    <a
-                      href={`${t.url}&utm_content=specials`}
-                      className="font-heading uppercase tracking-widest text-sm text-club-red hover:text-white transition-colors"
-                    >
-                      {t.upcomingDates} {t.upcomingDates === 1 ? "date" : "dates"} on sale →
-                    </a>
-                  ) : null;
-                })()}
+                {t?.url ? (
+                  <a
+                    href={`${t.url}&utm_content=specials`}
+                    className="font-heading uppercase tracking-widest text-sm text-club-red hover:text-white transition-colors"
+                  >
+                    {t.upcomingDates} {t.upcomingDates === 1 ? "date" : "dates"} on sale →
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openSignup("specials")}
+                    className="self-start font-heading uppercase tracking-widest text-sm text-club-red hover:text-white transition-colors"
+                  >
+                    {sectionCopy.specials.notifyCta} →
+                  </button>
+                )}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

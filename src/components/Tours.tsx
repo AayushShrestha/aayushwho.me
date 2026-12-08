@@ -13,7 +13,7 @@ const fmtDate = (iso: string) =>
     year: "numeric",
   }).format(new Date(iso));
 
-const withPlacement = (url: string) => `${url}${url.includes("?") ? "&" : "?"}utm_content=tours`;
+const withPlacement = (url: string, content = "tours") => `${url}${url.includes("?") ? "&" : "?"}utm_content=${content}`;
 
 /** Shows come from Big Game (on sale only, with live badges); tickets open its checkout. */
 const MAX = 8;
@@ -76,9 +76,22 @@ export default function Tours({ shows: all, allUrl }: { shows: Show[]; allUrl: s
                   </span>
                 )}
                 {!show.buyable || !show.url ? (
-                  <button disabled className="w-full md:w-auto px-8 py-4 md:py-3 border border-club-gray-light/20 text-club-gray-light/40 font-heading uppercase tracking-widest cursor-not-allowed">
-                    {show.badge?.text ?? "Sold Out"}
-                  </button>
+                  show.badge?.text === "Sold out" && show.url ? (
+                    // Big Game's show page takes waitlist entries and holds freed seats for them (its 0062).
+                    <>
+                      <span className="text-club-gray-light/40 uppercase tracking-widest text-xs font-bold">Sold out</span>
+                      <a
+                        href={withPlacement(show.url, "waitlist")}
+                        className="w-full md:w-auto text-center px-8 py-4 md:py-3 border border-club-red text-club-red hover:bg-club-red hover:text-white font-heading uppercase tracking-widest transition-colors"
+                      >
+                        {sectionCopy.tours.soldOutCta}
+                      </a>
+                    </>
+                  ) : (
+                    <span className="w-full md:w-auto text-center px-8 py-4 md:py-3 border border-club-gray-light/20 text-club-gray-light/40 font-heading uppercase tracking-widest">
+                      {show.badge?.text ?? "Sold out"}
+                    </span>
+                  )
                 ) : (
                   <a href={withPlacement(show.url)} className="w-full md:w-auto text-center px-8 py-4 md:py-3 bg-club-red hover:bg-club-red-dark text-white font-heading uppercase tracking-widest transition-colors shadow-lg shadow-club-black">
                     Tickets
@@ -112,22 +125,18 @@ export default function Tours({ shows: all, allUrl }: { shows: Show[]; allUrl: s
           </div>
         )}
 
-        {/* YouTube nudge */}
-        <div className="mt-12 pt-6 border-t border-club-blue/10 flex flex-wrap items-center gap-3">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-club-red shrink-0">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-          <span className="text-sm text-club-gray-light/50">{sectionCopy.tours.youtubeNudge}</span>
-          <a
-            href="https://www.youtube.com/@AayushWho"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-club-blue hover:text-club-red transition-colors"
-          >
-            Watch on YouTube →
-          </a>
-        </div>
-
+        {shows.length > 0 && (
+          <div className="mt-12 pt-6 border-t border-club-blue/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <span className="text-club-gray-light/60 font-light">{sectionCopy.tours.noCityText}</span>
+            <button
+              type="button"
+              onClick={() => openSignup("no-city")}
+              className="self-start sm:self-auto font-heading uppercase tracking-widest text-sm text-club-red hover:text-white transition-colors"
+            >
+              {sectionCopy.tours.noCityCta} →
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

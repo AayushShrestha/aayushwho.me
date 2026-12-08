@@ -22,7 +22,7 @@ export default function Bio() {
           
           <div className="space-y-6 text-lg md:text-xl text-club-gray-light/80 leading-relaxed font-light">
             <p>
-              I started stand-up comedy in 2017. Back then, I helped found a group called <strong className="text-white font-normal uppercase tracking-wide">"Comedy Tuk Tuk"</strong>—we were the first to bring Stand-Up Comedy Open Mics to the gritty streets of Nepal.
+              I started stand-up comedy in 2017. Back then, I helped found a group called <strong className="text-white font-normal uppercase tracking-wide">&quot;Comedy Tuk Tuk&quot;</strong>—we were the first to bring Stand-Up Comedy Open Mics to the gritty streets of Nepal.
             </p>
             <p>
               My comedic voice? It&apos;s socio-political commentary dripping with an unapologetic aloofness and wrapped in sheer silliness. It&apos;s the uncomfortable truth told by a guy who looks like he&apos;d rather be anywhere else.

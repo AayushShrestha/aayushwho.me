@@ -38,9 +38,16 @@ function HeckleBox() {
   const [error, setError] = useState<string | null>(null);
   if (status === "done")
     return (
-      <p className="font-heading text-club-red uppercase tracking-widest text-sm" role="status">
-        {connectCopy.heckleThanks}
-      </p>
+      <div className="space-y-3" role="status">
+        <p className="font-heading text-club-red uppercase tracking-widest text-sm">{connectCopy.heckleThanks}</p>
+        <button
+          type="button"
+          onClick={() => openSignup("heckle")}
+          className="text-left text-club-gray-light/80 hover:text-white underline underline-offset-4 decoration-club-red transition-colors"
+        >
+          {connectCopy.heckleFollowUp}
+        </button>
+      </div>
     );
   return (
     <form

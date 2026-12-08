@@ -480,7 +480,7 @@ export default function ParallaxDepth({
         // @ts-expect-error — requestPermission is iOS-only
         typeof DeviceOrientationEvent.requestPermission === "function"
       ) {
-        // @ts-expect-error
+        // @ts-expect-error — requestPermission is iOS-only
         DeviceOrientationEvent.requestPermission()
           .then((state: string) => {
             if (state === "granted") {

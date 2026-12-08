@@ -34,7 +34,16 @@ export type SignupSettings = {
   consentText: string;
   cities: { code: string; name: string }[];
   countries: { code: string; name: string }[];
+  /** People on the early-access list. Optional: older Big Game versions don't send it. */
+  listSize?: number | null;
 };
+
+/** "3,200+" for a list worth showing off; null while it's too small to help. */
+export function listSizeLabel(n: number | null | undefined): string | null {
+  if (!n || n < 500) return null;
+  const step = n < 10_000 ? 100 : 1_000;
+  return `${(Math.floor(n / step) * step).toLocaleString("en-US")}+`;
+}
 
 export type SiteFeed = {
   org: { name: string; publicUrl: string | null };

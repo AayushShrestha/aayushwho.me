@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { SignupSettings } from "@/lib/biggame";
+import { listSizeLabel, type SignupSettings } from "@/lib/biggame";
 import Modal from "./Modal";
 import SignupForm from "./SignupForm";
+import { pressQuote, signupCopy, signupReward } from "@/data/content";
 
 const EVENT = "aw:open-signup";
 const DISMISSED = "aw_signup_dismissed_at";
@@ -71,8 +72,20 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
     const last = Number(store.get(DISMISSED) ?? 0);
     if (Date.now() - last < QUIET_DAYS * 86_400_000) return;
     let fired = false;
+    // Don't interrupt someone watching a clip: wait until the player is off screen.
+    let watching = false;
+    const player = document.getElementById("showcase");
+    const io = player
+      ? new IntersectionObserver(([e]) => (watching = e.isIntersecting), { threshold: 0.4 })
+      : null;
+    if (player) io?.observe(player);
     const fire = () => {
       if (fired) return;
+      if (watching) {
+        window.clearTimeout(retry);
+        retry = window.setTimeout(fire, 5_000);
+        return;
+      }
       fired = true;
       cleanup();
       show("popup");
@@ -84,11 +97,14 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
     const onLeave = (e: MouseEvent) => {
       if (e.clientY <= 0 && window.matchMedia("(pointer: fine)").matches) fire();
     };
+    let retry: number | undefined;
     const timer = window.setTimeout(fire, 30_000);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseout", onLeave);
     function cleanup() {
       window.clearTimeout(timer);
+      window.clearTimeout(retry);
+      io?.disconnect();
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("mouseout", onLeave);
     }
@@ -107,10 +123,22 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
           {!joined && (
             <div className="mb-6 pr-6">
               <p className="font-heading text-3xl md:text-4xl uppercase leading-none text-club-gray-light">
-                Tickets <span className="text-club-red">before</span> everyone else.
+                {signupCopy.heading} <span className="text-club-red">{signupCopy.headingAccent}</span>
               </p>
-              <p className="mt-3 text-club-gray-light/70 font-light">
-                Get on the list: early access to every show, and a heads-up when I&apos;m coming to your city. Nepal or anywhere else.
+              {listSizeLabel(settings.listSize) && (
+                <p className="mt-3 font-heading text-sm uppercase tracking-widest text-club-red">
+                  {listSizeLabel(settings.listSize)} people already on it
+                </p>
+              )}
+              <p className="mt-3 text-club-gray-light/70 font-light">{signupCopy.body}</p>
+              {signupReward.videoId && (
+                <p className="mt-3 font-heading text-sm uppercase tracking-widest text-club-gray-light">
+                  {signupReward.promise}
+                </p>
+              )}
+              <p className="mt-4 text-sm text-club-gray-light/60">
+                <span className="italic">&ldquo;{pressQuote.text}&rdquo;</span>{" "}
+                <span className="font-heading uppercase tracking-widest text-xs text-club-gray-light/40">— {pressQuote.source}</span>
               </p>
             </div>
           )}

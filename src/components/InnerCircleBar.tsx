@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { communityContent } from "@/data/content";
+import { communityContent, signupCopy } from "@/data/content";
 import { openSignup } from "./SignupDialog";
 
 export default function InnerCircleBar() {
@@ -18,10 +18,10 @@ export default function InnerCircleBar() {
         {/* Headline */}
         <div className="shrink-0">
           <p className="font-heading text-xl md:text-2xl text-club-gray-light uppercase tracking-wide leading-tight">
-            Never Miss<br className="md:hidden" /> <span className="text-club-red">a Show.</span>
+            {signupCopy.bar.heading}<br className="md:hidden" /> <span className="text-club-red">{signupCopy.bar.headingAccent}</span>
           </p>
-          <p className="text-xs text-club-gray-light/50 font-light mt-1 hidden md:block">
-            Tickets 48 hours before the public. And a heads-up when I&apos;m in your city.
+          <p className="text-xs text-club-gray-light/60 font-light mt-1">
+            {signupCopy.bar.body}
           </p>
         </div>
 
