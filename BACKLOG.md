@@ -89,7 +89,7 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 - [ ] Copy pass on `content.ts` in Aayush's voice (Aayush writes or approves); Romanized Nepali where it's natural. Headings moved to sentence case; drafts marked DRAFT
 - [ ] Re-pick the stand-up clips by joke quality, not view count (guidelines §15 content selection). View counts no longer shown
 - [x] Move the TEDx/talk appearances off the comedy page (`talks` in content.ts, for `/who` later)
-- [ ] Real posters for the three specials
+- [x] Real posters for the three specials (dates and two spelling fixes still to check on the artwork)
 - [x] PPV section: "In the works" + "notify me" until the product exists
 - [x] Bio-link landing pages `/ig`, `/tt`, `/yt` (mobile, tracked, next show + signup)
 - [x] `/lnbf` podcast page: placeholder links (hidden until set) + "tell me when it launches" signup, and a podcast band on the homepage
@@ -133,7 +133,7 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 - [x] ~~Heckle Box handler~~ → Big Game Inbox (Epic 7)
 
 ### Content
-- [ ] Replace placeholder images in Specials section (all three use `mujibaad.png`)
+- [x] ~~Replace placeholder images in Specials section~~ → real posters (2026-12-11)
 - [ ] Add real merch product images and links
 - [x] ~~Update `upcomingShows`~~ → shows come from Big Game (Epic 7)
 - [ ] Verify YouTube video IDs are the correct public videos
@@ -143,6 +143,6 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 - [ ] Build out writing/direction page (`/writing`)
 
 ### SEO & Performance
-- [ ] Add `metadata` export to `layout.tsx` (title, description, og:image)
+- [x] ~~Add `metadata` export to `layout.tsx`~~ (done; og image `/images/og.jpg`)
 - [x] Add structured data (JSON-LD) for events (upcoming shows)
 - [ ] Audit image sizes and add proper `sizes` props to all `<Image>` components
