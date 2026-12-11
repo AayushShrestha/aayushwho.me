@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { standUpVideos, sectionCopy } from "@/data/content";
 import JoinButton from "./JoinButton";
 import { btn } from "./fields";
@@ -72,6 +73,10 @@ export default function Showcase() {
         </div>
 
         <p className="mt-12 border-t border-line pt-6 text-ink-soft">
+          <Link href="/bits" className={btn.link}>
+            All stand-up
+          </Link>
+          {" · "}
           {sectionCopy.showcase.youtubeNudge}{" "}
           <a href="https://www.youtube.com/@AayushWho" target="_blank" rel="noopener noreferrer" className={btn.link}>
             Subscribe on YouTube

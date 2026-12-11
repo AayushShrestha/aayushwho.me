@@ -96,9 +96,11 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 
 ### Phase 2: bit pages (during the tour)
 - [x] `src/data/bits.ts`: every upload with an `on` checkbox (all ticked; Aayush unticks) + `npm run sync-bits` (YouTube Data API key needed for the full list; seeded from RSS with the latest 15)
-- [ ] `/<bit-slug>` page: video, special + length, "Watch next" (same special / latest / start here), "Surprise me", nearest show for that bit's special, signup
+- [x] Bits = the stand-up playlist (full sets), not channel uploads (2026-12-11)
+- [x] `/<bit-slug>` page, SEO first: title/description/canonical/OG video, VideoObject + Breadcrumb JSON-LD, sitemap; nearest show; signup; "Watch next" (4: same special, then newest); `/bits` index
+- [ ] Show the special + length on bit pages once `special` is set and sync has run with an API key
 - [ ] **"Get the next one first"**: signup to be told when a new bit is uploaded. **Staff send the message by hand** (decided 2026-12-11) as a Big Game campaign to those signups. Needs one Big Game change: the public signup API takes a tag (e.g. `new-videos`), so a segment can select them (segments already filter by tag; a tracked link alone only records the first touch)
-- [ ] Per-bit tracked link so Big Game reports signups and tickets by bit
+- [ ] Per-bit tracked link so Big Game reports signups and tickets by bit (placements `bit-<slug>` already sent; today they all use the `bits` code)
 - [ ] Reel captions and Linktree auto-replies point to bit pages
 
 ### Phase 3: after the tour

@@ -8,6 +8,7 @@ export default function Footer() {
         <span className="font-display text-3xl italic">aayushwho</span>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
           <Link href="/#tours" className="hover:text-accent">Shows</Link>
+          <Link href="/bits" className="hover:text-accent">Stand-up</Link>
           <Link href="/lnbf" className="hover:text-accent">Podcast</Link>
           {socialLinks.map((s) => (
             <a key={s.platform} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent">

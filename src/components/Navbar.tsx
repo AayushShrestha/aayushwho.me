@@ -7,7 +7,7 @@ import { btn } from "./fields";
 
 const navLinks = [
   { name: "Shows", href: "/#tours" },
-  { name: "Watch", href: "/#showcase" },
+  { name: "Stand-up", href: "/bits" },
   { name: "Podcast", href: "/lnbf" },
 ];
 

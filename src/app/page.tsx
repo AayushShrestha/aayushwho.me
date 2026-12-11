@@ -44,7 +44,7 @@ const jsonLd = {
   "@type": "Person",
   name: "Aayush Shrestha",
   alternateName: "AayushWho",
-  url: "https://aayushwho.me",
+  url: "https://www.aayushwho.me",
   jobTitle: "Stand-Up Comedian",
   description:
     "Stand-up comedian from Kathmandu, Nepal. Co-founder of Comedy Tuk Tuk, the first stand-up comedy open mic in Nepal. Socio-political commentary with aloofness and silliness.",

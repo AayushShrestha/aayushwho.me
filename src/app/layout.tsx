@@ -37,15 +37,15 @@ export const metadata: Metadata = {
     "socio political comedy Nepal",
     "comedy Nepal tickets",
   ],
-  authors: [{ name: "Aayush Shrestha", url: "https://aayushwho.me" }],
+  authors: [{ name: "Aayush Shrestha", url: "https://www.aayushwho.me" }],
   creator: "Aayush Shrestha",
-  metadataBase: new URL("https://aayushwho.me"),
+  metadataBase: new URL("https://www.aayushwho.me"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    url: "https://aayushwho.me",
+    url: "https://www.aayushwho.me",
     title: "Aayush Shrestha | Stand Up Comedian from Nepal",
     description:
       "Stand-up comedy from Kathmandu. Socio-political commentary, live shows, and tour dates. Mujibaad, Dark Dirty and Dangerous, Gender In.Equality.",

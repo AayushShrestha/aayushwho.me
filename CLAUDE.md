@@ -59,7 +59,8 @@ Instrument Serif has no Devanagari: Nepali script falls back to Noto Serif Devan
 - `/`: Hero ("Aayush who?", next show near the visitor via `/api/geo` + `lib/nearest.ts`) → Tours → Showcase → InnerCircleBar → Specials → Lnbf → PPV → Connectivity → Footer.
 - `/ig`, `/tt`, `/yt`: bio-link landing pages (`components/BioLanding.tsx`), `noindex`, every button tagged with the platform.
 - `/lnbf`: the podcast, Let's Not Be Friends.
-- `src/data/bits.ts`: every channel upload with an `on` checkbox (Aayush unticks non-bits). `npm run sync-bits` fills it from the YouTube Data API (`YOUTUBE_API_KEY`). Bit pages come in Phase 2.
+- `src/data/bits.ts`: the full stand-up videos from the YouTube playlist `PLAYLIST` (not shorts, not every upload), each with `on`, `slug`, `title`, `about`, `special`. `npm run sync-bits` adds new playlist videos (RSS without a key, or the YouTube Data API with `YOUTUBE_API_KEY`, which also fills lengths) and never touches existing entries.
+- Bit pages: `src/app/[bit]/page.tsx` (`/<slug>`, static, `dynamicParams=false`; VideoObject + BreadcrumbList JSON-LD, nearest show, signup, "Watch next" from `suggestionsFor` in `src/lib/bits.ts`) and the index `src/app/bits/page.tsx`. Signup placement `bit-<slug>`; `linkFor` falls back to the `bits` code. `sitemap.ts` and `robots.ts` list them. Canonical host is `https://www.aayushwho.me` (the apex redirects there).
 
 `Merch.tsx`, `Bio.tsx` and `ParallaxDepth.tsx` are not used (kept for later; still in the old style).
 

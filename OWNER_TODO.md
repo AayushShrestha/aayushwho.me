@@ -43,8 +43,10 @@ Big Game can show popup vs bar vs contact section vs video links separately.
 - **Bio links:** point Instagram's bio at `aayushwho.me/ig`, TikTok's at `/tt`, YouTube's at `/yt`. Add `ig`, `tt`, `yt`, `lnbf` (and `hero`, `hero-no-city`, `hero-abroad`) to `BIG_GAME_LINKS`.
 - **Vercel Web Analytics:** turn it on in Vercel → aayushwho-me → Analytics (the code is in; it records nothing until it's enabled).
 - **Your words:** the hero line in `content.ts` (`heroContent.line`) is your own description from the old brief, as a draft. Rewrite it, and the Tours subheading flagged DRAFT.
-- **Clips:** untick the non-bits in `src/data/bits.ts`, and choose the homepage clips by joke quality (`standUpVideos`).
-- **YouTube API key** (for the full list of uploads): Google Cloud → YouTube Data API v3 → API key, then `YOUTUBE_API_KEY=… npm run sync-bits`.
+- **Bits:** in `src/data/bits.ts`, rewrite each `about` (DRAFTS, one or two sentences, they're what Google shows), set `special` where a bit is from a show, and untick one of the two Newar surname videos (the second is a reupload). Re-pick the homepage clips (`standUpVideos`): three of the four aren't in the playlist.
+- **Big Game link:** add a `bits` tracked-link code to `BIG_GAME_LINKS` so bit-page signups are attributed.
+- **Search Console:** add www.aayushwho.me and submit `https://www.aayushwho.me/sitemap.xml`.
+- **YouTube API key** (optional, adds lengths): Google Cloud → YouTube Data API v3 → API key, then `YOUTUBE_API_KEY=… npm run sync-bits`.
 - **Photos:** the Drive has 724×1086 exports. The full-resolution originals of photos #27, #31, #36 would look sharper on phones.
 - **Specials posters** (still all `mujibaad.png`) and **LNBF** links, artwork and launch date.
 

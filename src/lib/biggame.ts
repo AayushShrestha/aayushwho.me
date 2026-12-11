@@ -100,7 +100,8 @@ export function clientIp(request: Request) {
 export function linkFor(placement: string): string | undefined {
   try {
     const map = JSON.parse(process.env.BIG_GAME_LINKS ?? "{}") as Record<string, string>;
-    return map[placement];
+    // Bit pages share one code ("bits"); the bit itself travels in utm_content on tickets.
+    return map[placement] ?? (placement.startsWith("bit-") ? map.bits : undefined);
   } catch {
     return undefined;
   }
