@@ -27,14 +27,18 @@ export default function Specials({ tours = [] }: { tours?: Tour[] }) {
             const t = tourFor(special.title, tours);
             return (
               <article key={special.title} className="flex flex-col gap-4">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-ink">
+                <div
+                  className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl ${
+                    special.imageFit === "contain" ? "bg-[linear-gradient(#3a506f,#98748f)]" : "bg-ink"
+                  }`}
+                >
                   {special.imagePath ? (
                     <Image
                       src={special.imagePath}
                       alt={`${special.title} poster`}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
+                      className={special.imageFit === "contain" ? "object-contain" : "object-cover"}
                     />
                   ) : (
                     // No poster yet: the title, set large, instead of someone else's poster.

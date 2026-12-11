@@ -148,16 +148,21 @@ export const specialsList = [
     title: "Mujibaad",
     description: "A socio-political commentary on Nepal reflecting the harsh and uncanny realities of Nepali society, delivered with pure aloofness.",
     imagePath: "/images/mujibaad-poster.webp" as string | null, // Nepal tour poster, 2026-12-08
+    imageFit: "cover" as "cover" | "contain",
   },
   {
     title: "Dark, Dirty, and Dangerous",
     description: "All the dark materials that will never see the light of the internet. Strict door policy: No weak stomachs.",
-    imagePath: null, // TODO(Aayush): poster
+    // Poster from a past show (April 12, Mustang Pub, Pokhara). Swap for an undated one when there is one.
+    imagePath: "/images/dark-dirty-poster.webp",
+    imageFit: "cover" as const,
   },
   {
     title: "Gender In.Equality",
     description: "A Double Headliner Stand-up Special performed alongside Yozana Magar, dissecting the gender dynamics of modern Nepal.",
-    imagePath: null, // TODO(Aayush): poster
+    // Square poster for the 20 December show at Titos Pub, Thamel; shown whole, not cropped.
+    imagePath: "/images/gender-inequality-poster.webp",
+    imageFit: "contain" as const,
   }
 ];
 
