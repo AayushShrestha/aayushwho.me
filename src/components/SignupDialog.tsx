@@ -37,7 +37,16 @@ const store = {
  * leaves for the tab bar. Never for people already on the list, and at most
  * once every 14 days after a dismissal.
  */
-export default function SignupDialog({ settings, fallbackUrl }: { settings: SignupSettings | null; fallbackUrl: string | null }) {
+export default function SignupDialog({
+  settings,
+  fallbackUrl,
+  auto = true,
+}: {
+  settings: SignupSettings | null;
+  fallbackUrl: string | null;
+  /** Open on its own (timer, scroll, exit intent). Off on short pages that already ask. */
+  auto?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState("popup");
   const [joined, setJoined] = useState(false);
@@ -68,7 +77,7 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
   }, [show]);
 
   useEffect(() => {
-    if (!settings || store.get(SIGNED_UP)) return;
+    if (!auto || !settings || store.get(SIGNED_UP)) return;
     const last = Number(store.get(DISMISSED) ?? 0);
     if (Date.now() - last < QUIET_DAYS * 86_400_000) return;
     let fired = false;
@@ -109,7 +118,7 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
       document.removeEventListener("mouseout", onLeave);
     }
     return cleanup;
-  }, [settings, show]);
+  }, [auto, settings, show]);
 
   const close = () => {
     setOpen(false);
@@ -117,28 +126,28 @@ export default function SignupDialog({ settings, fallbackUrl }: { settings: Sign
   };
 
   return (
-    <Modal open={open} onClose={close} title="Get early access">
+    <Modal open={open} onClose={close} title="Get on the list">
       {settings && (
         <>
           {!joined && (
             <div className="mb-6 pr-6">
-              <p className="font-heading text-3xl md:text-4xl uppercase leading-none text-club-gray-light">
-                {signupCopy.heading} <span className="text-club-red">{signupCopy.headingAccent}</span>
+              <p className="font-display text-5xl leading-none">
+                {signupCopy.heading} <em className="text-accent">{signupCopy.headingAccent}</em>
               </p>
               {listSizeLabel(settings.listSize) && (
-                <p className="mt-3 font-heading text-sm uppercase tracking-widest text-club-red">
+                <p className="mt-3 text-sm font-semibold text-accent">
                   {listSizeLabel(settings.listSize)} people already on it
                 </p>
               )}
-              <p className="mt-3 text-club-gray-light/70 font-light">{signupCopy.body}</p>
+              <p className="mt-3 text-ink-soft">{signupCopy.body}</p>
               {signupReward.videoId && (
-                <p className="mt-3 font-heading text-sm uppercase tracking-widest text-club-gray-light">
+                <p className="mt-3 text-sm font-semibold">
                   {signupReward.promise}
                 </p>
               )}
-              <p className="mt-4 text-sm text-club-gray-light/60">
+              <p className="mt-4 text-sm text-ink-soft">
                 <span className="italic">&ldquo;{pressQuote.text}&rdquo;</span>{" "}
-                <span className="font-heading uppercase tracking-widest text-xs text-club-gray-light/40">— {pressQuote.source}</span>
+                <span className="text-xs font-medium">— {pressQuote.source}</span>
               </p>
             </div>
           )}

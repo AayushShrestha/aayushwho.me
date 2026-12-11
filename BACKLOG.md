@@ -68,13 +68,57 @@
 
 ---
 
-## Epic 8: Growth (next)
-- [ ] City/region interest pages (`/australia`, `/uae`, `/usa`): signup with country preset + public fan counter
+## Brand realignment (2026-12-11)
+
+Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`) and a strategy session on 2026-12-11.
+
+**Decisions:**
+- The site is for **conversion, not discovery.** Instagram, TikTok and YouTube bring people; the site turns them into contacts and ticket buyers. Visitors usually arrive from one specific video.
+- **Comedian first.** "Stand-up comedian" is visible above the fold. The homepage is comedy only; other work gets its own pages.
+- **Visual direction C, "Editorial"** (mockups: https://claude.ai/artifact/ML3qmU1nwgCPQmmcTJwJPG). Light warm paper (#ece8e0), ink (#141414), crimson accent (#c8102e). Instrument Serif display, Inter body. Black-and-white cut-out photography from the studio shoot (Drive photos #27, #31, #36). It replaces the "underground, exclusive club" look: the guidelines ask for an approachable person with an intentional presentation.
+- **Bits are the stand-up videos on YouTube.** The site builds a page for each one from the channel; bits are not managed in Big Game.
+- **No public reaction counters** (no "Ho ta hai" button, no laugh track, no like counts). Interaction on bit pages means exploring more videos and signing up.
+- Podcast: **Let's Not Be Friends (LNBF)**, with Yozana, launching around January. Links are placeholders until Aayush supplies them.
+- PPV: the uncut hour doesn't exist yet. It will be sold; until then it is honest "notify me" / taping copy, never "Watch Now".
+- Copy is written in Aayush's voice by Aayush. Mockups use [placeholders]; never invent his opinions or experiences.
+
+### Phase 1: before the January tour
+- [x] Vercel Web Analytics in code (Aayush enables it in Vercel); placements for every button (Aayush creates the `BIG_GAME_LINKS` codes, OWNER_TODO 3b)
+- [x] Restyle to direction C: tokens in `globals.css`, fonts in `layout.tsx`, cut-out photo assets
+- [x] Hero: "Aayush who?", "Stand-up comedian, Kathmandu", one line in Aayush's voice, the next show near the visitor (Vercel geo headers → nearest Big Game show; fallback: next show), "Not your city? Tell me where to come."
+- [ ] Copy pass on `content.ts` in Aayush's voice (Aayush writes or approves); Romanized Nepali where it's natural. Headings moved to sentence case; drafts marked DRAFT
+- [ ] Re-pick the stand-up clips by joke quality, not view count (guidelines §15 content selection). View counts no longer shown
+- [x] Move the TEDx/talk appearances off the comedy page (`talks` in content.ts, for `/who` later)
+- [ ] Real posters for the three specials
+- [x] PPV section: "In the works" + "notify me" until the product exists
+- [x] Bio-link landing pages `/ig`, `/tt`, `/yt` (mobile, tracked, next show + signup)
+- [x] `/lnbf` podcast page: placeholder links (hidden until set) + "tell me when it launches" signup, and a podcast band on the homepage
+
+### Phase 2: bit pages (during the tour)
+- [x] `src/data/bits.ts`: every upload with an `on` checkbox (all ticked; Aayush unticks) + `npm run sync-bits` (YouTube Data API key needed for the full list; seeded from RSS with the latest 15)
+- [ ] `/<bit-slug>` page: video, special + length, "Watch next" (same special / latest / start here), "Surprise me", nearest show for that bit's special, signup
+- [ ] **"Get the next one first"**: signup to be told when a new bit is uploaded. **Staff send the message by hand** (decided 2026-12-11) as a Big Game campaign to those signups. Needs one Big Game change: the public signup API takes a tag (e.g. `new-videos`), so a segment can select them (segments already filter by tag; a tracked link alone only records the first touch)
+- [ ] Per-bit tracked link so Big Game reports signups and tickets by bit
+- [ ] Reel captions and Linktree auto-replies point to bit pages
+
+### Phase 3: after the tour
+- [ ] `/who`: about page in Aayush's voice, not a résumé; links to the creator pages
+- [ ] Creator pages: `/made` (software, AI), `/films`; in the footer and on `/who`, not in the main nav
+- [ ] `/book`: promoter page with real audience numbers by country (approved to show publicly)
+- [ ] City demand pages (`/sydney`, `/dubai`, …) with a public demand counter ("212 of 300 want a show here")
+- [ ] Audience reactions from Big Game's post-show ratings (0061): real quotes, shared with consent
+- [ ] `/hour`: ticketed taping of the uncut hour; attendees get the video; online presale
+
+### Later (planned, not now)
+- [ ] "The part I cut": a short trimmed segment per bit, unlocked by joining the list (needs Aayush to cut segments)
+- [ ] Referral share on bit pages ("send it to the friend who…", Big Game `r/[code]`)
+- [ ] "Think I've got it wrong?" argument box on bit pages → Big Game Inbox
+
+---
+
+## Epic 8: Growth (older list; most items moved into the plan above)
 - [ ] Short memorable redirects for videos and stage: `/tickets`, `/ask`, `/tour`, `/join`
-- [ ] Booking/press page for promoters with real audience numbers by country (from Big Game)
-- [ ] YouTube section from the channel's RSS feed (latest uploads, no maintenance, no invented numbers)
 - [ ] Podcast "send a question" form → Inbox (kind: question)
-- [ ] Web analytics (Vercel Web Analytics) to measure visits and popup conversion
 - [ ] Performance: move static sections to Server Components; measure LCP/JS before/after
 - [ ] Merch "Notify me" (demand signal) when merch is close
 

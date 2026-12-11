@@ -4,9 +4,11 @@ import Specials from "@/components/Specials";
 import InnerCircleBar from "@/components/InnerCircleBar";
 import Showcase from "@/components/Showcase";
 import PPV from "@/components/PPV";
+import Lnbf from "@/components/Lnbf";
+import Footer from "@/components/Footer";
 import Connectivity from "@/components/Connectivity";
 import SignupDialog from "@/components/SignupDialog";
-import { getSiteFeed, type Show, type SiteFeed } from "@/lib/biggame";
+import { getSiteFeed, type Show } from "@/lib/biggame";
 
 // Shows come from Big Game; the page is rebuilt at most every 5 minutes.
 export const revalidate = 300;
@@ -61,15 +63,6 @@ const jsonLd = {
   ],
 };
 
-/** What the hero announces: the first tour with dates on sale, else the next buyable show. */
-function onSale(feed: SiteFeed | null) {
-  const tour = feed?.tours.find((t) => t.upcomingDates > 0 && t.url);
-  if (tour?.url) return { name: tour.name, url: `${tour.url}&utm_content=hero` };
-  const show = feed?.shows.find((s) => s.buyable && s.url);
-  if (show?.url) return { name: show.tour?.name ?? show.title, url: `${show.url}&utm_content=hero` };
-  return null;
-}
-
 export default async function Home() {
   const feed = await getSiteFeed();
   const shows = feed?.shows ?? [];
@@ -85,16 +78,20 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(shows.slice(0, 30).map(eventLd)).replace(/</g, "\\u003c") }}
         />
       )}
-      <main className="flex min-h-dvh flex-col items-center bg-club-black selection:bg-club-red selection:text-white relative z-10 w-full">
-      <Hero onSale={onSale(feed)} />
-      <Tours shows={shows} allUrl={feed?.org.publicUrl ?? null} />
-      <Specials tours={feed?.tours ?? []} />
-      <InnerCircleBar />
-      <Showcase />
-      <PPV />
-      {/* Merch returns when it's real (component kept). */}
-      <Connectivity />
+      {/* Order for visitors who arrive from a video: who he is and the next show,
+          then all dates, the clips, the list, the specials, the podcast. */}
+      <main className="relative z-10 flex w-full flex-col selection:bg-accent selection:text-white">
+        <Hero shows={shows} />
+        <Tours shows={shows} allUrl={feed?.org.publicUrl ?? null} />
+        <Showcase />
+        <InnerCircleBar />
+        <Specials tours={feed?.tours ?? []} />
+        <Lnbf />
+        <PPV />
+        {/* Merch returns when it's real (component kept). */}
+        <Connectivity />
       </main>
+      <Footer />
       <SignupDialog
         settings={feed?.signup ?? null}
         fallbackUrl={feed?.org.publicUrl ?? "https://tour.aayushwho.me"}

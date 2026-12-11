@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { socialLinks, communityContent, sectionCopy } from "@/data/content";
-import { Field, Honeypot, Input, Textarea, submitClass } from "./fields";
+import { btn, Field, Honeypot, Input, Textarea, submitClass } from "./fields";
 import Modal from "./Modal";
 import { openSignup } from "./SignupDialog";
 
@@ -39,11 +38,11 @@ function HeckleBox() {
   if (status === "done")
     return (
       <div className="space-y-3" role="status">
-        <p className="font-heading text-club-red uppercase tracking-widest text-sm">{connectCopy.heckleThanks}</p>
+        <p className="font-display text-3xl text-accent">{connectCopy.heckleThanks}</p>
         <button
           type="button"
           onClick={() => openSignup("heckle")}
-          className="text-left text-club-gray-light/80 hover:text-white underline underline-offset-4 decoration-club-red transition-colors"
+          className={`${btn.link} text-left`}
         >
           {connectCopy.heckleFollowUp}
         </button>
@@ -78,7 +77,7 @@ function HeckleBox() {
           <Input type="tel" value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })} autoComplete="tel" />
         </Field>
       </div>
-      {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+      {error && <p className="text-sm text-accent" role="alert">{error}</p>}
       <button type="submit" disabled={status === "pending" || !v.message.trim()} className={submitClass}>
         {status === "pending" ? "Sending…" : connectCopy.heckleSubmit}
       </button>
@@ -95,10 +94,10 @@ function BookingForm() {
   if (status === "done")
     return (
       <div role="status" className="space-y-2">
-        <p className="font-heading text-3xl uppercase text-club-gray-light">
-          Got <span className="text-club-red">it.</span>
+        <p className="font-display text-4xl">
+          Got <em className="text-accent">it.</em>
         </p>
-        <p className="text-club-gray-light/70 font-light">We&apos;ll get back to you within a couple of days.</p>
+        <p className="text-ink-soft">We&apos;ll get back to you within a couple of days.</p>
       </div>
     );
   return (
@@ -114,8 +113,8 @@ function BookingForm() {
       }}
     >
       <Honeypot value={v.website} onChange={(x) => setV({ ...v, website: x })} />
-      <p className="font-heading text-3xl uppercase text-club-gray-light pr-6">
-        Book <span className="text-club-red">Aayush</span>
+      <p className="font-display text-4xl pr-10">
+        Book <em className="text-accent">Aayush</em>
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Your name">
@@ -140,7 +139,7 @@ function BookingForm() {
       <Field label="Tell us about it">
         <Textarea required maxLength={5000} value={v.message} onChange={set("message")} placeholder="Type of event, audience size, anything else." />
       </Field>
-      {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
+      {error && <p className="text-sm text-accent" role="alert">{error}</p>}
       <button type="submit" disabled={status === "pending"} className={submitClass}>
         {status === "pending" ? "Sending…" : "Send request"}
       </button>
@@ -153,49 +152,44 @@ export default function Connectivity() {
   const wa = communityContent.whatsapp.inviteUrl;
 
   return (
-    <section id="contact" className="relative w-full py-24 bg-club-black border-t border-club-blue/20">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
+    <section id="contact" className="w-full scroll-mt-20 border-t border-line py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-5 md:grid-cols-2 md:gap-24 md:px-12">
 
         {/* Inner Circle + Heckle Box — Left Column */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="space-y-10"
+        <div className="space-y-10"
         >
           <div className="space-y-6">
-            <h2 className="font-heading text-3xl md:text-4xl text-club-gray-light">
-              {copy.heading} <span className="text-club-red">{copy.headingAccent}</span>
+            <h2 className="font-display text-5xl md:text-6xl">
+              {copy.heading} <em className="text-accent">{copy.headingAccent}</em>
             </h2>
 
             <div className="space-y-3">
               {/* Early-access list — compact row */}
-              <div className="flex items-center justify-between gap-4 border border-club-blue/20 bg-club-gray px-4 py-3 hover:border-club-red/40 transition-colors">
+              <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white/40 px-5 py-4">
                 <div>
-                  <span className="font-heading text-sm text-club-gray-light uppercase tracking-wide">{copy.list.title}</span>
-                  <p className="text-xs text-club-gray-light/50 font-light mt-1">{copy.list.description}</p>
+                  <span className="font-semibold">{copy.list.title}</span>
+                  <p className="mt-1 text-sm text-ink-soft">{copy.list.description}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => openSignup("contact")}
-                  className="text-xs font-heading uppercase tracking-widest text-club-red hover:text-white transition-colors shrink-0"
+                  className={`${btn.primary} shrink-0 px-4 text-sm`}
                 >
-                  {copy.list.cta} →
+                  {copy.list.cta}
                 </button>
               </div>
 
               {wa && (
-                <div className="flex items-center justify-between gap-4 border border-club-blue/20 bg-club-gray px-4 py-3 hover:border-green-500/40 transition-colors">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-white/40 px-5 py-4">
                   <div className="flex items-center gap-3">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-green-500 shrink-0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-ink shrink-0">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
                 </svg>
-                    <span className="font-heading text-sm text-club-gray-light uppercase tracking-wide">{copy.whatsapp.title}</span>
+                    <span className="font-semibold">{copy.whatsapp.title}</span>
                   </div>
                   <a href={wa} target="_blank" rel="noopener noreferrer"
-                    className="text-xs font-heading uppercase tracking-widest text-green-500 hover:text-white transition-colors shrink-0">
-                    {copy.whatsapp.cta} →
+                    className={`${btn.outline} shrink-0 text-sm`}>
+                    {copy.whatsapp.cta}
                   </a>
                 </div>
               )}
@@ -203,23 +197,18 @@ export default function Connectivity() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-heading text-2xl text-club-gray-light uppercase tracking-widest">{connectCopy.heckleHeading}</h3>
-            <p className="text-club-gray-light/60 font-light">{connectCopy.heckleSubheading}</p>
+            <h3 className="font-display text-4xl">{connectCopy.heckleHeading}</h3>
+            <p className="text-ink-soft">{connectCopy.heckleSubheading}</p>
             <HeckleBox />
           </div>
-        </motion.div>
+        </div>
 
         {/* Socials & Booking — Right Column */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col justify-between gap-12"
+        <div className="flex flex-col justify-between gap-12"
         >
           <div>
-            <h3 className="font-heading text-3xl text-club-gray-light mb-6 uppercase tracking-widest">{connectCopy.connectHeading}</h3>
-            <div className="flex flex-wrap gap-4 text-club-gray-light/80">
+            <h3 className="font-display text-4xl mb-6">{connectCopy.connectHeading}</h3>
+            <div className="flex flex-wrap gap-3">
               {socialLinks.map((s) => (
                 <a
                   key={s.platform}
@@ -227,9 +216,10 @@ export default function Connectivity() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={s.platform}
-                  className="hover:text-club-red transition-colors flex items-center justify-center w-12 h-12 bg-club-gray border border-club-blue/10 hover:border-club-red shadow-lg"
+                  aria-label={s.platform}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-ink hover:bg-ink hover:text-paper transition-colors"
                 >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d={socialIconPaths[s.icon]} />
                   </svg>
                 </a>
@@ -237,18 +227,18 @@ export default function Connectivity() {
             </div>
           </div>
 
-          <div className="border-t border-club-blue/20 pt-8">
-            <h3 className="font-heading text-2xl text-club-gray-light mb-2 uppercase tracking-widest">{connectCopy.bookingHeading}</h3>
-            <p className="text-club-gray-light/60 font-light mb-6">{connectCopy.bookingSubheading}</p>
+          <div className="border-t border-line pt-8">
+            <h3 className="font-display text-4xl mb-2">{connectCopy.bookingHeading}</h3>
+            <p className="text-ink-soft mb-6">{connectCopy.bookingSubheading}</p>
             <button
               type="button"
               onClick={() => setBooking(true)}
-              className="inline-block px-8 py-4 border border-club-red text-club-red font-heading uppercase tracking-widest text-sm hover:bg-club-red hover:text-white transition-colors"
+              className={btn.outline}
             >
               {connectCopy.bookingCta}
             </button>
           </div>
-        </motion.div>
+        </div>
 
       </div>
       <Modal open={booking} onClose={() => setBooking(false)} title="Book Aayush">

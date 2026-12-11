@@ -1,8 +1,8 @@
-// Form fields in the club style, shared by the signup, booking and heckle forms.
+// Form fields in the editorial style, shared by the signup, booking and heckle forms.
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 export const inputClass =
-  "w-full bg-club-black border border-club-blue/20 px-4 py-3 text-club-gray-light placeholder-club-gray-light/30 text-sm focus:outline-none focus:border-club-red transition-colors disabled:opacity-50 aria-[invalid=true]:border-club-red";
+  "w-full rounded-lg bg-white/70 border border-line px-4 py-3 text-ink placeholder-ink-soft/70 text-base focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 transition-colors disabled:opacity-50 aria-[invalid=true]:border-accent";
 
 export function Field({
   label,
@@ -17,13 +17,13 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block font-heading text-xs uppercase tracking-widest text-club-gray-light/70">
+      <span className="mb-1.5 block text-sm font-medium text-ink">
         {label}
       </span>
       {children}
-      {hint && !error && <span className="mt-1 block text-xs text-club-gray-light/50">{hint}</span>}
+      {hint && !error && <span className="mt-1 block text-xs text-ink-soft">{hint}</span>}
       {error && (
-        <span className="mt-1 block text-xs text-red-400" role="alert">
+        <span className="mt-1 block text-xs text-accent" role="alert">
           {error}
         </span>
       )}
@@ -54,4 +54,14 @@ export function Honeypot({ value, onChange }: { value: string; onChange: (v: str
 }
 
 export const submitClass =
-  "w-full px-6 py-4 bg-club-red text-white font-heading uppercase tracking-widest text-sm hover:bg-club-red-dark transition-colors disabled:opacity-50";
+  "w-full rounded-full px-6 py-4 bg-accent text-white font-semibold text-base hover:bg-accent-dark transition-colors disabled:opacity-50";
+
+/** The site's buttons, so every page uses the same three. */
+export const btn = {
+  primary:
+    "inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark transition-colors",
+  dark: "inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 py-3 font-medium text-paper hover:bg-ink/85 transition-colors",
+  outline:
+    "inline-flex min-h-11 items-center justify-center rounded-full border border-ink px-5 py-2.5 font-medium text-ink hover:bg-ink hover:text-paper transition-colors",
+  link: "font-medium underline underline-offset-4 decoration-accent decoration-2 hover:text-accent transition-colors",
+};

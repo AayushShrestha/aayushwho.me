@@ -31,14 +31,14 @@ export default function Modal({
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-0 mt-auto w-full max-w-none max-h-[92dvh] overflow-y-auto bg-club-gray text-club-gray-light border-t border-club-blue/20 p-0 backdrop:bg-black/70 sm:m-auto sm:max-w-lg sm:border"
+      className="m-0 mt-auto w-full max-w-none max-h-[92dvh] overflow-y-auto bg-paper text-ink rounded-t-2xl p-0 backdrop:bg-ink/60 sm:m-auto sm:max-w-lg sm:rounded-2xl"
     >
       <div className="relative p-6 md:p-8">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 text-club-gray-light/50 hover:text-white text-2xl leading-none"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-paper-deep hover:text-ink text-2xl leading-none"
         >
           ×
         </button>

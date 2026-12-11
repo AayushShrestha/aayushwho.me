@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Anton, Merriweather } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const anton = Anton({
-  variable: "--font-anton",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
-const merriweather = Merriweather({
-  variable: "--font-merriweather",
-  weight: ["300", "400", "700", "900"],
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Aayush Shrestha",
     images: [
       {
-        url: "/images/hero-image.png",
+        url: "/images/og.jpg",
         width: 1200,
         height: 630,
         alt: "Aayush Shrestha — Stand Up Comedian from Nepal",
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     title: "Aayush Shrestha | Stand Up Comedian from Nepal",
     description:
       "Stand-up comedy from Kathmandu. Live shows, tour dates, and specials.",
-    images: ["/images/hero-image.png"],
+    images: ["/images/og.jpg"],
   },
   robots: {
     index: true,
@@ -85,11 +86,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${merriweather.variable} h-full antialiased scroll-smooth`}
+      className={`${instrument.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col font-serif bg-club-black text-club-gray-light bg-noise">
+      <body className="min-h-full flex flex-col font-sans bg-paper text-ink bg-grain">
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   );

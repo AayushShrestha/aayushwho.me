@@ -2,7 +2,7 @@
 
 # Project: aayushwho.me
 
-Personal website for Aayush Shrestha — Stand Up Comedian and Software Engineer. The primary landing page focuses exclusively on the Stand Up Comedy work.
+Personal website for Aayush Shrestha, stand-up comedian. It exists to **convert** people who found him on Instagram, TikTok or YouTube into contacts and ticket buyers (brand guidelines: `../Project Kul/docs/aayush_brand_guidelines.md`). The homepage is comedy only; other work gets its own pages later.
 
 ## Tech Stack (Critical Versions)
 
@@ -28,25 +28,20 @@ public/images/      # Serve images from here (not /images/ root)
 
 ## Design System
 
-**Colors (Tailwind v4 tokens — use as `bg-club-black`, `text-club-red`, etc.):**
-- `--color-club-black: #080808` — main background
-- `--color-club-gray: #1a1a1a` — card backgrounds, sections
-- `--color-club-gray-light: #e5e5e5` — body text
-- `--color-club-navy: #0a0f1c` — alternate dark background
-- `--color-club-red: #8a0303` — primary accent, CTAs
-- `--color-club-red-dark: #4a0101` — hover states, deeper accents
-- `--color-club-blue: #2563eb` — secondary accent (use sparingly)
+Direction C, "Editorial" (chosen 2026-12-11; see BACKLOG "Brand realignment" and the mockups linked there).
+The old "midnight club" look (club-* tokens, Anton, Merriweather, ParallaxDepth hero) is retired.
 
-**Typography:**
-- `font-heading` utility class → Anton (bold, uppercase, sans-serif) — all headings
-- `font-serif` → Merriweather — body text (default body)
-- Never mix heading font into body copy
+**Colors (Tailwind v4 tokens in `globals.css`):** `paper` #ece8e0 (background), `paper-deep` #e1dbd0, `ink` #141414 (text),
+`ink-soft` #4f4a43 (secondary text, 7.2:1 on paper), `line` #c9c2b6 (rules), `accent` #c8102e (crimson, 4.8:1 on paper),
+`accent-dark` (hover), `accent-soft` #ff8a8a (accent on ink backgrounds). Never put small accent text on `paper-deep` (4.3:1).
 
-**Visual Language:**
-- Raw, grainy midnight-club aesthetic. Dark, underground, exclusive.
-- `bg-noise` class on the root layout applies the gritty film-grain overlay
-- Animations via Framer Motion `whileInView` for scroll-triggered entrances
-- Hover: glow effects, color shifts, scale transforms
+**Typography:** `font-display` = Instrument Serif (headlines, sentence case, accent word in `<em>`); body = Inter (`font-sans`).
+Instrument Serif has no Devanagari: Nepali script falls back to Noto Serif Devanagari.
+
+**Buttons:** use `btn.primary | dark | outline | link` from `components/fields.tsx`, and `JoinButton` to open the signup.
+
+**Photos:** black-and-white cut-outs from the studio shoot in `public/images/aayush-{lean,hands,mic}.webp` (transparent).
+`og.jpg` is the link-preview image.
 
 ## Key Conventions
 
@@ -59,20 +54,14 @@ public/images/      # Serve images from here (not /images/ root)
 - External images: only `img.youtube.com` is whitelisted in `next.config.ts`
 - Mobile-first responsive design
 
-## Current Page Sections (in order)
+## Pages
 
-1. `<Hero />` — full-viewport hero with title
-2. `<Specials />` — current stand-up specials (Mujibaad, Dark Dirty Dangerous, Gender In.Equality)
-3. `<Tours />` — upcoming show dates
-4. `<InnerCircleBar />` — early-access button (+ WhatsApp channel when its URL is set)
-5. `<Showcase />` — YouTube videos + podcasts
-6. `<PPV />` — pay-per-view special (price/link still placeholders)
-7. `<Connectivity />` — Inner Circle, Heckle Box, socials, booking form
-8. `<SignupDialog />` — the early-access popup (open from anywhere with `openSignup(placement)`)
+- `/`: Hero ("Aayush who?", next show near the visitor via `/api/geo` + `lib/nearest.ts`) → Tours → Showcase → InnerCircleBar → Specials → Lnbf → PPV → Connectivity → Footer.
+- `/ig`, `/tt`, `/yt`: bio-link landing pages (`components/BioLanding.tsx`), `noindex`, every button tagged with the platform.
+- `/lnbf`: the podcast, Let's Not Be Friends.
+- `src/data/bits.ts`: every channel upload with an `on` checkbox (Aayush unticks non-bits). `npm run sync-bits` fills it from the YouTube Data API (`YOUTUBE_API_KEY`). Bit pages come in Phase 2.
 
-`<Merch />` is hidden until it's real (component kept).
-
-**`Bio.tsx` exists but is NOT used in page.tsx yet.**
+`Merch.tsx`, `Bio.tsx` and `ParallaxDepth.tsx` are not used (kept for later; still in the old style).
 
 ## What Is Not Yet Implemented
 

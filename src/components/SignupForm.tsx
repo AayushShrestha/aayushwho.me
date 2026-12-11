@@ -66,14 +66,14 @@ export default function SignupForm({
   if (status === "done")
     return (
       <div className="space-y-4" role="status">
-        <p className="font-heading text-3xl uppercase text-club-gray-light">
-          {signupCopy.doneHeading} <span className="text-club-red">{signupCopy.doneHeadingAccent}</span>
+        <p className="font-display text-5xl">
+          {signupCopy.doneHeading} <em className="text-accent">{signupCopy.doneHeadingAccent}</em>
         </p>
-        <p className="text-club-gray-light/70 font-light">{signupCopy.doneBody}</p>
+        <p className="text-ink-soft">{signupCopy.doneBody}</p>
         {signupReward.videoId && (
-          <div className="space-y-2 border-t border-club-blue/20 pt-4">
-            <p className="font-heading uppercase tracking-widest text-sm text-club-red">{signupReward.doneHeading}</p>
-            <div className="aspect-video w-full bg-club-black">
+          <div className="space-y-2 border-t border-line pt-4">
+            <p className="text-sm font-semibold text-accent">{signupReward.doneHeading}</p>
+            <div className="aspect-video w-full overflow-hidden rounded-xl bg-ink">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${signupReward.videoId}?rel=0&modestbranding=1`}
                 title="A bit that never went online"
@@ -85,14 +85,14 @@ export default function SignupForm({
           </div>
         )}
         {referralUrl && (
-          <div className="space-y-2 border-t border-club-blue/20 pt-4">
-            <p className="text-sm text-club-gray-light/70">Bring your friends. Share your link:</p>
+          <div className="space-y-2 border-t border-line pt-4">
+            <p className="text-sm text-ink-soft">Bring your friends. Share your link:</p>
             <div className="flex gap-2">
-              <input readOnly value={referralUrl} aria-label="Your share link" className="flex-1 min-w-0 bg-club-black border border-club-blue/20 px-3 py-2 text-xs" />
+              <input readOnly value={referralUrl} aria-label="Your share link" className="flex-1 min-w-0 rounded-lg border border-line bg-white/70 px-3 py-2 text-sm" />
               <button
                 type="button"
                 onClick={() => navigator.clipboard?.writeText(referralUrl)}
-                className="px-4 py-2 border border-club-red text-club-red font-heading uppercase tracking-widest text-xs hover:bg-club-red hover:text-white transition-colors"
+                className="rounded-full border border-ink px-4 py-2 text-sm font-medium hover:bg-ink hover:text-paper transition-colors"
               >
                 Copy
               </button>
@@ -101,7 +101,7 @@ export default function SignupForm({
               href={`https://wa.me/?text=${encodeURIComponent(`Get tickets to Aayush Shrestha's shows before everyone else: ${referralUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-green-600 hover:bg-green-500 text-white font-heading uppercase tracking-widest text-xs transition-colors"
+              className="flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-4 py-3 font-medium text-paper hover:bg-ink/85 transition-colors"
             >
               Share on WhatsApp
             </a>
@@ -151,12 +151,12 @@ export default function SignupForm({
           </Field>
         </div>
       )}
-      <label className="flex items-start gap-3 text-sm text-club-gray-light/80">
-        <input type="checkbox" checked={v.consent} onChange={(e) => set("consent")(e.target.checked)} disabled={pending} className="mt-1 accent-club-red" />
+      <label className="flex items-start gap-3 text-sm text-ink-soft">
+        <input type="checkbox" checked={v.consent} onChange={(e) => set("consent")(e.target.checked)} disabled={pending} className="mt-1 h-4 w-4 accent-accent" />
         <span>{settings.consentText}</span>
       </label>
-      {errors.consent && <p className="text-xs text-red-400" role="alert">{errors.consent}</p>}
-      {errors.form && <p className="text-sm text-red-400" role="alert">{errors.form}</p>}
+      {errors.consent && <p className="text-xs text-accent" role="alert">{errors.consent}</p>}
+      {errors.form && <p className="text-sm text-accent" role="alert">{errors.form}</p>}
       <button type="submit" disabled={pending} className={submitClass}>
         {pending ? "Sending…" : signupCopy.submit}
       </button>

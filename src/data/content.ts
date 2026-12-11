@@ -1,9 +1,10 @@
 export const heroContent = {
-  // Above the name while something is on sale in Big Game, e.g. "Mujibaad Nepal Tour: tickets on sale".
-  onSaleSuffix: "Tickets on sale",
-  // The main button opens the early-access signup; the second goes to the dates.
-  primaryCTA: { label: "Get Early Access" },
-  secondaryCTA: { label: "See Upcoming Shows", href: "#tours" },
+  // DRAFT: Aayush's own description of his comedy (from the founding brief). Aayush to rewrite.
+  identity: "Stand-up comedian, Kathmandu.",
+  line: "Socio-political commentary, with aloofness and silliness attached to it.",
+  primaryCTA: { label: "Get on the list" },
+  noCity: "Not your city?",
+  noCityCta: "Tell me where to come.",
 };
 
 // The early-access list, in Aayush's voice. DRAFT 2026-12-08: Aayush to edit.
@@ -55,56 +56,59 @@ export const communityContent = {
 
 export const sectionCopy = {
   specials: {
-    heading: "CURRENTLY",
-    headingAccent: "PERFORMING",
+    heading: "Currently",
+    headingAccent: "performing.",
     subheading: "Three shows. Three different rooms. Pick the one that suits how much honesty you can handle.",
     notifyCta: "Tell me when it's on",
   },
   tours: {
-    heading: "CATCH IT",
-    headingAccent: "LIVE",
+    heading: "Catch it",
+    headingAccent: "live.",
+    // DRAFT (agency voice flagged 2026-12-11): Aayush to rewrite.
     subheading: "Dates and venues. Seats go fast — especially the good ones.",
-    soldOutCta: "Join the Waitlist",
+    soldOutCta: "Join the waitlist",
     noCityText: "Don't see your city? Tell me where to come.",
-    noCityCta: "Bring the Show Here",
+    noCityCta: "Bring the show here",
   },
   ppv: {
-    badge: "Uncut. Unfiltered. Yours.",
+    heading: "The hour, uncut.",
+    // The hour isn't recorded yet (2026-12-11): say so. "Watch now" only once link is set.
+    badge: "In the works",
     description: "The full ninety minutes — everything that didn't make it to the free version. No softening, no edits.",
     cta: "Watch Now",
     // Shown while ppvSpecials[0].link is null: collects signups instead.
-    notifyCta: "Notify Me When It Drops",
+    notifyCta: "Tell me when it drops",
   },
   showcase: {
-    standUpHeading: "THE BITS THAT",
-    standUpHeadingAccent: "GOT LOUD",
+    standUpHeading: "The bits that",
+    standUpHeadingAccent: "got loud.",
     standUpSubheading: "Start here. Pick a clip. See which one you send to a friend.",
     podcastHeading: "HEARD ON",
     podcastHeadingAccent: "OTHER MICS",
     podcastSubheading: "Turns out people find it worth recording when I talk.",
     afterVideo: "Funnier in the room.",
-    afterVideoCta: "Get Early Access",
+    afterVideoCta: "Get on the list",
     youtubeNudge: "More on YouTube. New stuff goes up regularly.",
   },
   merch: {
-    heading: "WEAR",
-    headingAccent: "THE BIT",
+    heading: "Wear",
+    headingAccent: "the bit.",
     subheading: "Official gear. Actual quality. Wearable proof that you were here.",
   },
   connectivity: {
-    heckleHeading: "THE HECKLE BOX",
+    heckleHeading: "The Heckle Box",
     heckleSubheading: "Leave a joke, a burn, or a genuine question. Might use it on stage. Might not. Fifty-fifty.",
     heckleSubmit: "Drop the Mic",
     heckleThanks: "Received. No promises.",
     heckleFollowUp: "Want to hear it live? Get on the list.",
-    connectHeading: "CONNECT",
+    connectHeading: "Elsewhere",
     bookingHeading: "For Bookings",
     bookingSubheading: "Stand-up gigs, tours abroad, writing rooms, corporate events. Tell me what you have in mind.",
     bookingCta: "Book Aayush",
   },
   community: {
-    heading: "THE INNER",
-    headingAccent: "CIRCLE",
+    heading: "The inner",
+    headingAccent: "circle.",
     subheading: "The closer you get, the better it gets. Pick your level of involvement.",
     whatsapp: {
       title: "WhatsApp Channel",
@@ -112,15 +116,16 @@ export const sectionCopy = {
       cta: "Follow",
     },
     list: {
-      title: "The Early-Access List",
+      title: "The early-access list",
       description: "Tickets 48 hours early, and a heads-up when I'm in your city. Nothing else.",
-      cta: "Get Early Access",
+      cta: "Get on the list",
     },
   },
 };
 
-// Picked 2026-12-08 by views and likes on youtube.com/@AayushWho. First one plays by default.
-// views: YouTube view counts, last checked 2026-12-08. Refresh now and then.
+// The clips on the homepage. First one plays by default.
+// TODO(Aayush): re-pick by joke quality, not views (brand guidelines 15, content selection).
+// Candidates: src/data/bits.ts. views are no longer shown on the site.
 export const standUpVideos = [
   { id: "Qb05Duq8m1U", title: "It's My Show: Rabindra Dhant, Diwiz and Oshin", views: 276_545 },
   { id: "LItBaAg30Y4", title: "Nepal's Gen-Z Revolution", views: 225_114 },
@@ -128,8 +133,9 @@ export const standUpVideos = [
   { id: "Ttwbda-mS08", title: "Rachana Gurung, Miss Nepal and the Flying Car", views: 135_678 },
 ];
 
-// Talks and podcast appearances on other channels.
-export const podcasts = [
+// Talks and podcast appearances on other channels. Not on the comedy page (brand
+// guidelines 3.1: not "an intellectual who occasionally performs comedy"); for /who later.
+export const talks = [
   { id: "buaHOLJ0x-c", title: "Stand-Up Comedy", host: "TEDxSanepa" },
   { id: "APyu9gBJa6M", title: "We Will Go Nowhere If We Don't Talk", host: "TEDxSaurahaRoad" },
   { id: "pHTMzkJFSdE", title: "On Air With Sanjay #338, with Sujan Zimba", host: "Sanjay Silwal Gupta" },
@@ -186,3 +192,29 @@ export const ppvSpecials = [
     link: null as string | null,
   }
 ];
+
+// Let's Not Be Friends (LNBF): Aayush and Yozana Magar's podcast, launching around January 2027.
+// Each link is hidden until it's set. TODO(Aayush): links, artwork, launch date.
+export const lnbf = {
+  name: "Let's Not Be Friends",
+  short: "LNBF",
+  hosts: "Aayush Shrestha and Yozana Magar",
+  // DRAFT copy from the brand guidelines' description of the show. Aayush to rewrite.
+  tagline: "Relationships, everyday life, and two people who should probably not be friends.",
+  status: "Coming in January.",
+  launchCta: "Tell me when it's out",
+  links: {
+    youtube: null as string | null,
+    spotify: null as string | null,
+    instagram: null as string | null,
+  },
+};
+
+// Pages behind the bio link on each platform (/ig, /tt, /yt). Each one is tracked
+// separately: add "ig", "tt", "yt" to BIG_GAME_LINKS.
+export const bioPages = {
+  ig: { platform: "Instagram" },
+  tt: { platform: "TikTok" },
+  yt: { platform: "YouTube" },
+} as const;
+export type BioPlatform = keyof typeof bioPages;
