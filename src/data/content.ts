@@ -1,7 +1,7 @@
 export const heroContent = {
-  // DRAFT: Aayush's own description of his comedy (from the founding brief). Aayush to rewrite.
+  // DRAFT 2026-12-11, facts only, first person like the rest of the site. Aayush to edit.
   identity: "Stand-up comedian, Kathmandu.",
-  line: "Socio-political commentary, with aloofness and silliness attached to it.",
+  line: "I've been doing stand-up since 2017. Next, I'm taking Mujibaad around Nepal.",
   primaryCTA: { label: "Get on the list" },
   noCity: "Not your city?",
   noCityCta: "Tell me where to come.",
@@ -71,7 +71,6 @@ export const sectionCopy = {
     noCityCta: "Bring the show here",
   },
   ppv: {
-    heading: "The hour, uncut.",
     // The hour isn't recorded yet (2026-12-11): say so. "Watch now" only once link is set.
     badge: "In the works",
     description: "The full ninety minutes — everything that didn't make it to the free version. No softening, no edits.",
@@ -148,17 +147,17 @@ export const specialsList = [
   {
     title: "Mujibaad",
     description: "A socio-political commentary on Nepal reflecting the harsh and uncanny realities of Nepali society, delivered with pure aloofness.",
-    imagePath: "/images/mujibaad.png", // Reusing this image temporarily
+    imagePath: "/images/mujibaad-poster.webp" as string | null, // Nepal tour poster, 2026-12-08
   },
   {
     title: "Dark, Dirty, and Dangerous",
     description: "All the dark materials that will never see the light of the internet. Strict door policy: No weak stomachs.",
-    imagePath: "/images/mujibaad.png",
+    imagePath: null, // TODO(Aayush): poster
   },
   {
     title: "Gender In.Equality",
     description: "A Double Headliner Stand-up Special performed alongside Yozana Magar, dissecting the gender dynamics of modern Nepal.",
-    imagePath: "/images/mujibaad.png",
+    imagePath: null, // TODO(Aayush): poster
   }
 ];
 
@@ -198,9 +197,9 @@ export const ppvSpecials = [
 export const lnbf = {
   name: "Let's Not Be Friends",
   short: "LNBF",
-  hosts: "Aayush Shrestha and Yozana Magar",
-  // DRAFT copy from the brand guidelines' description of the show. Aayush to rewrite.
-  tagline: "Relationships, everyday life, and two people who should probably not be friends.",
+  hosts: "Yozana Magar and Aayush Shrestha",
+  // DRAFT, from the brand guidelines' description of the show. Aayush to rewrite.
+  tagline: "Relationships, everyday life, and the two of us talking about them.",
   status: "Coming in January.",
   launchCta: "Tell me when it's out",
   links: {

@@ -72,14 +72,15 @@ export default async function BioLanding({ from }: { from: BioPlatform }) {
           </div>
         </section>
 
-        <section className="flex flex-col items-start gap-2 border-t border-line pt-8">
-          <span className="eyebrow">The podcast</span>
-          <h2 className="font-display text-4xl leading-none">{lnbf.name}</h2>
-          <p className="text-ink-soft">{lnbf.status}</p>
-          <Link href="/lnbf" className={btn.link}>
-            About the show
-          </Link>
-        </section>
+        <Link href="/lnbf" className="flex items-center gap-4 rounded-2xl bg-lnbf-blue p-4 text-ink">
+          <span className="relative h-20 w-32 shrink-0">
+            <Image src="/images/lnbf-short.webp" alt="" fill sizes="128px" className="object-contain" />
+          </span>
+          <span className="flex flex-col">
+            <span className="font-bold">{lnbf.name}</span>
+            <span className="text-sm">The podcast with Yozana. {lnbf.status}</span>
+          </span>
+        </Link>
       </main>
       <Footer />
       <SignupDialog settings={feed?.signup ?? null} fallbackUrl={feed?.org.publicUrl ?? "https://tour.aayushwho.me"} auto={false} />

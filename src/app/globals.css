@@ -17,6 +17,9 @@
   --color-accent-dark: #9b0c23;
   --color-accent-soft: #ff8a8a;
 
+  --color-lnbf-blue: #76bbff;
+  --color-lnbf-red: #e10a0a;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Instrument Serif has no Devanagari: Nepali script falls back to Noto Serif Devanagari. */
   --font-display: var(--font-instrument), "Noto Serif Devanagari", ui-serif, Georgia, serif;
@@ -27,6 +30,9 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* Let's Not Be Friends has its own identity (docs/lnbf): sky blue, bubble white, black, red.
+   Text on lnbf-blue is black only (white is 1.9:1, red 3.2:1: large display text at most). */
 
 /* Large headlines: sentence case, tight tracking. */
 .font-display {

@@ -27,15 +27,22 @@ export default function Specials({ tours = [] }: { tours?: Tour[] }) {
             const t = tourFor(special.title, tours);
             return (
               <article key={special.title} className="flex flex-col gap-4">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-paper-deep">
-                  {/* TODO(Aayush): real posters. All three still use mujibaad.png. */}
-                  <Image
-                    src={special.imagePath}
-                    alt={`${special.title} poster`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover grayscale contrast-125"
-                  />
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-ink">
+                  {special.imagePath ? (
+                    <Image
+                      src={special.imagePath}
+                      alt={`${special.title} poster`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    // No poster yet: the title, set large, instead of someone else's poster.
+                    <div className="flex h-full flex-col justify-between p-6 text-paper">
+                      <span className="text-sm font-medium text-paper/70">Stand-up special</span>
+                      <span className="font-display text-6xl leading-[0.9]">{special.title}</span>
+                    </div>
+                  )}
                   {t?.url && (
                     <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-white">
                       On sale

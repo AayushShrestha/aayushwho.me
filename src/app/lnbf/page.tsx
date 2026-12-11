@@ -17,7 +17,7 @@ export default async function LnbfPage() {
   const feed = await getSiteFeed();
   return (
     <>
-      <main className="relative z-10 w-full pt-16 md:pt-20">
+      <main className="relative z-10 w-full">
         <Lnbf full />
       </main>
       <Footer />
