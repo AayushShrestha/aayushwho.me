@@ -47,7 +47,7 @@ export default function Lnbf() {
           </p>
           <Listen placement="lnbf" />
           <Link href="/lnbf" className="font-semibold underline underline-offset-4 decoration-2 hover:no-underline">
-            Send us your story
+            Tell us what to talk about next
           </Link>
         </div>
       </div>

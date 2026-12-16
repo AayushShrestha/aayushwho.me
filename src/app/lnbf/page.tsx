@@ -4,7 +4,7 @@ import Image from "next/image";
 import Footer from "@/components/Footer";
 import { btn } from "@/components/fields";
 import { Listen } from "@/components/Lnbf";
-import LnbfStories from "@/components/LnbfStories";
+import LnbfTalk from "@/components/LnbfTalk";
 import SignupDialog from "@/components/SignupDialog";
 import { lnbf } from "@/data/content";
 import { getSiteFeed } from "@/lib/biggame";
@@ -15,7 +15,7 @@ export const revalidate = 300;
 const londrina = Londrina_Solid({ variable: "--font-londrina", weight: "900", subsets: ["latin"] });
 
 const title = `${lnbf.name} (${lnbf.short}) | Podcast with Aayush Shrestha and Yozana Magar`;
-const description = `A podcast with ${lnbf.hosts}. ${lnbf.tagline} Send us your story and we'll settle it.`;
+const description = `A podcast with ${lnbf.hosts}. ${lnbf.tagline} Tell us what to talk about, who to have on, or your own story.`;
 const image = { url: "/images/lnbf-og.jpg", width: 1200, height: 630, alt: `${lnbf.name} logo: Yozana and Aayush, drawn` };
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default async function LnbfPage() {
           <Listen placement="lnbf-page" />
         </section>
 
-        <LnbfStories />
+        <LnbfTalk />
 
         <section className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-5 pb-24 text-center">
           <h2 className="font-lnbf text-5xl uppercase leading-[0.9] md:text-7xl">{lnbf.share.heading}</h2>

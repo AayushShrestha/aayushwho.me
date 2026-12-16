@@ -55,7 +55,7 @@ Big Game can show popup vs bar vs contact section vs video links separately.
 - **Promos:** send each YouTube link with its question, or add them to `lnbf.promos` in `content.ts`.
 - **Check the Romanized Nepali lines** (`ne` in `lnbf`) and the tagline with Yozana. They're drafts.
 - **At launch:** set `lnbf.links` (YouTube, Spotify, Instagram). The "Tell me when it's out" button becomes the platform buttons.
-- **Stories** arrive in Big Game → Inbox → Questions, starting with `[LNBF]`. Never read real names out.
+- **Messages from the page** arrive in Big Game → Inbox → Questions, labelled `[LNBF topic]`, `[LNBF guest]`, `[LNBF story]`, `[LNBF friends]` or `[LNBF answer]`. Never read real names out.
 
 ## 4. Check the Inbox regularly
 

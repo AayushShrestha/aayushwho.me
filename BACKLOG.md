@@ -96,11 +96,12 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 
 ### LNBF page (2026-12-16)
 Decided: LNBF signups join Aayush's own list; the page is in English with Romanized Nepali sub-headings; no live recordings. No public vote counts.
-- [x] `/lnbf` landing page: logo, signup, promo videos each with a question, "Let us settle it" story form (anonymous allowed), WhatsApp share, its own share image
+- [x] `/lnbf` landing page: logo, signup, promo videos each with a question, "What should we talk about next?" form (topic, guest, anonymous story, "we stopped being friends because…"), WhatsApp share, its own share image
 - [ ] **Signup consent must cover the podcast.** Big Game's wording is "Email me when Aayush announces a show near me", so nobody has agreed to podcast (or new-video) emails. Needs a new consent version in Big Game
 - [ ] Add the promos and, at launch, the platform links
 - [ ] "Aayush or Yozana?": pick a side on each promo; result revealed in the episode
-- [ ] Episode pages, like the bit pages, once episodes are out
+- [ ] Episode pages, like the bit pages, once episodes are out, with "What did we get wrong?"
+- [ ] Maybe: unpopular opinions, Ask Aayush / Ask Yozana, Instagram voice notes
 
 ### Phase 2: bit pages (during the tour)
 - [x] `src/data/bits.ts`: every upload with an `on` checkbox (all ticked; Aayush unticks) + `npm run sync-bits` (YouTube Data API key needed for the full list; seeded from RSS with the latest 15)

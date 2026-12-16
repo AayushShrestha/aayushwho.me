@@ -220,17 +220,27 @@ export const lnbf = {
     doneBody: "You'll hear from me when the first episode is up.",
   },
   // Romanized Nepali sub-headings (`ne`) are DRAFTS. Aayush and Yozana to check.
-  settle: {
-    heading: "Let us settle it.",
-    ne: "Jhagada timro, faisala hamro.",
-    body: "A friend, an ex, your family, a group chat. Tell us what happened and we'll decide who's right.",
-    label: "What happened?",
+  // The "make the next episode" form. One option at a time; `id`s are what
+  // /api/inquiry accepts, and they label the message in Big Game's Inbox.
+  talk: {
+    heading: "What should we talk about next?",
+    ne: "Aba ke ko kura garne?",
+    body: "Give us a topic, a guest or a story. The good ones end up on the show.",
+    options: [
+      { id: "topic", tab: "A topic", label: "What should we talk about?", rows: 3 },
+      { id: "guest", tab: "A guest", label: "Why them?", rows: 3 },
+      { id: "story", tab: "An anonymous story", label: "What happened?", rows: 7 },
+      { id: "friends", tab: "Why we're not friends", label: "We stopped being friends because…", rows: 3 },
+    ],
+    guestName: "Who should we have on?",
+    guestLink: "A link to them (optional)",
+    answerLabel: "Your side",
     nameLabel: "What should we call you? (optional)",
-    nameHint: "Leave it empty to stay anonymous.",
-    rule: "We might read this out on the show. Leave out real names, theirs and yours.",
+    storyRule: "We won't know who sent this. We might read it out, so leave out real names, theirs and yours.",
+    rule: "We might read this out on the show, so leave out other people's real names.",
     submit: "Send it",
     doneHeading: "Got it.",
-    doneBody: "If we pick yours, you'll hear it on the show.",
+    doneBody: "If we use it, you'll hear it on the show.",
     again: "Send another one",
   },
   promosCopy: { heading: "Who's right?", ne: "Ko sahi, ko galat?", cta: "Tell us your side" },
