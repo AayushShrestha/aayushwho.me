@@ -39,7 +39,9 @@ export const pressQuote = {
   url: "https://kathmandupost.com/art-entertainment/2023/05/11/a-night-of-pure-comedy-gold",
 };
 
-export const socialLinks = [
+export type SocialLink = { platform: string; href: string; icon: string };
+
+export const socialLinks: SocialLink[] = [
   { platform: "Instagram", href: "https://www.instagram.com/aayush_who/", icon: "instagram" },
   { platform: "YouTube",   href: "https://www.youtube.com/@AayushWho",    icon: "youtube" },
   { platform: "TikTok",    href: "https://www.tiktok.com/@aayush_who",    icon: "tiktok" },
@@ -248,6 +250,22 @@ export const lnbf = {
   // `question` is what the two of you argue about; answers arrive in the Inbox with it on top.
   // { youtubeId: "XXXXXXXXXXX", question: "Can you stay friends with an ex?", vertical: true }
   promos: [] as LnbfPromo[],
+  subscribe: {
+    // sub_confirmation=1 asks "Subscribe?" on desktop; phones open the channel.
+    url: "https://www.youtube.com/@AayushWho?sub_confirmation=1",
+    cta: "Subscribe on YouTube",
+    heading: "Let's not be friends. Just subscribe.",
+    ne: "Subscribe garyo ki nai?",
+  },
+  // A host with no links stays hidden. Icons: instagram, youtube, tiktok, x, facebook.
+  social: {
+    heading: "Follow us.",
+    ne: "Sathi nabhae pani follow garna milcha.",
+    hosts: [
+      { name: "Yozana", links: [] as SocialLink[] }, // Aayush to supply her accounts
+      { name: "Aayush", links: socialLinks },
+    ],
+  },
   share: {
     heading: "Thinking of someone?",
     ne: "Usailai pathaideu.",
