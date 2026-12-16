@@ -10,14 +10,16 @@ export default function Hero({ shows }: { shows: Show[] }) {
     <section className="relative w-full overflow-hidden pt-24 md:pt-0">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-end gap-6 px-5 md:min-h-[min(820px,100dvh)] md:grid-cols-[1.1fr_0.9fr] md:px-12">
         <div className="flex flex-col gap-5 pb-2 md:pb-24 md:pt-32">
-          <h1 className="font-display text-[88px] leading-[0.86] sm:text-[120px] lg:text-[168px]">
-            Aayush
-            <br />
-            <em className="text-accent">who?</em>
+          {/* The answer is part of the heading: it's what people search for. */}
+          <h1 className="flex flex-col gap-5">
+            <span className="font-display text-[88px] leading-[0.86] sm:text-[120px] lg:text-[168px]">
+              Aayush
+              <br />
+              <em className="text-accent">who?</em>
+            </span>{" "}
+            <span className="text-xl font-semibold md:text-2xl">{heroContent.identity}</span>
           </h1>
-          <p className="max-w-lg text-lg leading-relaxed md:text-xl">
-            <strong className="font-semibold">{heroContent.identity}</strong> {heroContent.line}
-          </p>
+          <p className="-mt-3 max-w-lg text-lg leading-relaxed md:text-xl">{heroContent.line}</p>
           <NextShow shows={shows} placement="hero" noCity={heroContent.noCity} noCityCta={heroContent.noCityCta} />
           <div>
             <JoinButton placement="hero" variant="dark">

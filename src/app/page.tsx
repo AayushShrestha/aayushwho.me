@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Connectivity from "@/components/Connectivity";
 import SignupDialog from "@/components/SignupDialog";
 import { getSiteFeed, type Show } from "@/lib/biggame";
+import { person, SITE } from "@/lib/bits";
 
 // Shows come from Big Game; the page is rebuilt at most every 5 minutes.
 export const revalidate = 300;
@@ -27,7 +28,7 @@ const eventLd = (s: Show) => ({
     address: { "@type": "PostalAddress", addressLocality: s.city ?? undefined, addressCountry: "NP" },
   },
   image: s.posterUrl ? [s.posterUrl] : undefined,
-  performer: { "@type": "Person", name: "Aayush Shrestha" },
+  performer: person,
   offers: s.url
     ? {
         "@type": "Offer",
@@ -41,11 +42,10 @@ const eventLd = (s: Show) => ({
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Aayush Shrestha",
-  alternateName: "AayushWho",
-  url: "https://www.aayushwho.me",
-  jobTitle: "Stand-Up Comedian",
+  ...person,
+  alternateName: ["AayushWho", "आयुष श्रेष्ठ"],
+  image: `${SITE}/images/aayush-lean.webp`,
+  jobTitle: "Stand-up comedian",
   description:
     "Stand-up comedian from Kathmandu, Nepal. Co-founder of Comedy Tuk Tuk, the first stand-up comedy open mic in Nepal. Socio-political commentary with aloofness and silliness.",
   address: {
@@ -60,6 +60,7 @@ const jsonLd = {
     "https://www.facebook.com/AayushWho/",
     "https://www.tiktok.com/@aayush_who",
     "https://www.linkedin.com/in/aayush-who/",
+    "https://www.imdb.com/name/nm13471336/",
   ],
 };
 

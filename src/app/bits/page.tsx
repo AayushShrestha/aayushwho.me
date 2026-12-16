@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import { liveBits, longDate, SITE, thumb } from "@/lib/bits";
 
 export const metadata: Metadata = {
-  title: "Stand-up comedy videos | Aayush Shrestha",
+  title: "Nepali Stand-up Comedy Videos | Aayush Shrestha",
   description:
-    "Every full stand-up set by Aayush Shrestha, stand-up comedian from Kathmandu: Nepali politics, surnames, momo, rappers, and more.",
+    "Nepali stand-up comedy by Aayush Shrestha, a comedian from Kathmandu. Full sets on surnames, momo, rappers, long distance and more.",
   alternates: { canonical: "/bits" },
 };
 
@@ -23,7 +23,7 @@ export default function BitsIndex() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <main className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-24 md:px-12 md:pt-32">
         <h1 className="font-display text-6xl leading-[0.9] md:text-8xl">
-          Stand-<em className="text-accent">up.</em>
+          Nepali stand-<em className="text-accent">up.</em>
         </h1>
         <p className="mt-4 max-w-xl text-lg text-ink-soft">Full sets, newest first.</p>
         <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

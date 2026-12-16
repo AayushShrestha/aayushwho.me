@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Aayush Shrestha | Stand Up Comedian from Nepal",
+  title: "Stand-up Comedian in Nepal | Aayush Shrestha",
   description:
-    "Aayush Shrestha is a stand-up comedian from Kathmandu, Nepal. Co-founder of Comedy Tuk Tuk — the first stand-up comedy open mic in Nepal. Currently performing Mujibaad, Dark Dirty and Dangerous, and Gender In.Equality.",
+    "Aayush Shrestha is a stand-up comedian from Kathmandu and co-founder of Comedy Tuk Tuk, the first stand-up open mic in Nepal. Shows, tickets and videos.",
   keywords: [
     "stand up comedian Nepal",
     "stand up comedian from Nepal",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://www.aayushwho.me",
-    title: "Aayush Shrestha | Stand Up Comedian from Nepal",
+    title: "Stand-up Comedian in Nepal | Aayush Shrestha",
     description:
       "Stand-up comedy from Kathmandu. Socio-political commentary, live shows, and tour dates. Mujibaad, Dark Dirty and Dangerous, Gender In.Equality.",
     siteName: "Aayush Shrestha",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@aayush_who",
     creator: "@aayush_who",
-    title: "Aayush Shrestha | Stand Up Comedian from Nepal",
+    title: "Stand-up Comedian in Nepal | Aayush Shrestha",
     description:
       "Stand-up comedy from Kathmandu. Live shows, tour dates, and specials.",
     images: ["/images/og.jpg"],

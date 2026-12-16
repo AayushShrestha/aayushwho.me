@@ -62,7 +62,7 @@ export default function NextShow({
       ) : null}
       {!abroad && (
         <p className="text-sm text-ink-soft">
-          {noCity}{" "}
+          {show ? noCity : "New dates coming soon."}{" "}
           <button type="button" onClick={() => openSignup(`${placement}-no-city`)} className={btn.link}>
             {noCityCta}
           </button>

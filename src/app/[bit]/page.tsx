@@ -8,7 +8,7 @@ import NextShow from "@/components/NextShow";
 import SignupDialog from "@/components/SignupDialog";
 import { heroContent } from "@/data/content";
 import { getSiteFeed } from "@/lib/biggame";
-import { bitBySlug, isoDuration, liveBits, longDate, SITE, suggestionsFor, thumb } from "@/lib/bits";
+import { bitBySlug, isoDuration, liveBits, longDate, person, SITE, suggestionsFor, thumb } from "@/lib/bits";
 
 // One static page per bit; anything else at the root is a real 404.
 export const dynamicParams = false;
@@ -59,7 +59,7 @@ export default async function BitPage({ params }: PageProps<"/[bit]">) {
       contentUrl: `https://www.youtube.com/watch?v=${bit.id}`,
       genre: "Stand-up comedy",
       inLanguage: "ne",
-      creator: { "@type": "Person", name: "Aayush Shrestha", url: SITE },
+      creator: person,
     },
     {
       "@context": "https://schema.org",

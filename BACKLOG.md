@@ -94,7 +94,7 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 - [x] Bio-link landing pages `/ig`, `/tt`, `/yt` (mobile, tracked, next show + signup)
 - [x] `/lnbf` podcast page: placeholder links (hidden until set) + "tell me when it launches" signup, and a podcast band on the homepage
 
-### SEO plan (2026-12-16, proposed)
+### SEO plan (2026-12-16)
 Goal: show up for "stand up comedian in nepal" and similar searches. This adds discovery through Google to a site planned for conversion only.
 
 Audit: bots get full HTML; Lighthouse mobile 92-99 for speed on four pages; titles, canonicals, sitemap and video data are in place on this site. The gaps are the ticket site, too little text about Aayush and stand-up in Nepal, and few links in. Rankings and search volumes are unknown until Search Console is connected.
@@ -109,13 +109,15 @@ One page per kind of search:
 | nepali stand up comedy (videos) | `/bits` and each bit |
 
 **1. Fix first**
-- [ ] Ticket site (Big Game): show, tour and home pages are titled "Admin", with no description, canonical, share image or event data, and there is no robots.txt or working sitemap
-- [ ] Remove the TEST shows (they are in our event data for Google, with prices) and turn test mode off
+- [x] Ticket site (Big Game 0064): show, tour and home pages were titled "Admin", with no description, canonical, share image or event data, and there was no robots.txt or working sitemap
+- [x] Test shows hidden from this site and from Google (Big Game 0064). Still to do before selling: turn test mode off
 - [ ] Connect Search Console for both domains, submit sitemaps, record the starting point
-- [ ] Check "first stand-up comedy open mic in Nepal" (description + Person data): press describes earlier open mics
-- [ ] Homepage: say "Stand-up comedian in Nepal" in the title and the main heading; H1 is only "Aayush who?"
-- [ ] `/bits`: heading "Nepali stand-up comedy"; untick the duplicate Newar video
-- [ ] Person data: photo, Devanagari name, IMDb; one shared id across pages. Apex redirect 307 -> 308 (Vercel)
+- [x] "First stand-up open mic in Nepal" (Comedy Tuk Tuk): confirmed by Aayush, kept
+- [x] Homepage: say "Stand-up comedian in Nepal" in the title and the main heading; H1 is only "Aayush who?"
+- [x] `/bits`: heading "Nepali stand-up"
+- [ ] Untick the duplicate Newar video
+- [x] Person data: photo, Devanagari name, IMDb; one shared id across pages
+- [ ] Apex redirect 307 -> 308 (Vercel)
 
 **2. New pages (Aayush supplies facts and voice)**
 - [ ] `/who`: bio, TV, specials, press

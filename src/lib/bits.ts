@@ -2,6 +2,9 @@ import { bits, type Bit } from "@/data/bits";
 
 export const SITE = "https://www.aayushwho.me";
 
+/** schema.org Person. One @id everywhere, so search engines see one Aayush. */
+export const person = { "@type": "Person", "@id": `${SITE}/#aayush`, name: "Aayush Shrestha", url: SITE };
+
 /** Ticked bits, newest first. */
 export const liveBits = () => bits.filter((b) => b.on).sort((a, b) => b.published.localeCompare(a.published));
 

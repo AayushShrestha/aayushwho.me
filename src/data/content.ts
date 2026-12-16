@@ -1,6 +1,6 @@
 export const heroContent = {
   // DRAFT 2026-12-11, facts only, first person like the rest of the site. Aayush to edit.
-  identity: "Stand-up comedian, Kathmandu.",
+  identity: "Stand-up comedian in Kathmandu, Nepal.",
   line: "I've been doing stand-up since 2017. Next, I'm taking Mujibaad around Nepal.",
   primaryCTA: { label: "Get on the list" },
   noCity: "Not your city?",
