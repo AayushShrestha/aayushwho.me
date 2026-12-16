@@ -94,6 +94,42 @@ Source: Aayush's brand guidelines (`Project Kul/docs/aayush_brand_guidelines.md`
 - [x] Bio-link landing pages `/ig`, `/tt`, `/yt` (mobile, tracked, next show + signup)
 - [x] `/lnbf` podcast page: placeholder links (hidden until set) + "tell me when it launches" signup, and a podcast band on the homepage
 
+### SEO plan (2026-12-16, proposed)
+Goal: show up for "stand up comedian in nepal" and similar searches. This adds discovery through Google to a site planned for conversion only.
+
+Audit: bots get full HTML; Lighthouse mobile 92-99 for speed on four pages; titles, canonicals, sitemap and video data are in place on this site. The gaps are the ticket site, too little text about Aayush and stand-up in Nepal, and few links in. Rankings and search volumes are unknown until Search Console is connected.
+
+One page per kind of search:
+| Search | Page |
+|---|---|
+| stand up comedian in nepal, nepali comedian, aayush shrestha | `/` and `/who` |
+| best stand up comedians in nepal, stand up comedy in kathmandu, open mic kathmandu | `/stand-up-comedy-in-nepal` |
+| comedy show kathmandu / pokhara / tickets | ticket site show and tour pages |
+| book a comedian nepal, corporate event comedian | `/book` |
+| nepali stand up comedy (videos) | `/bits` and each bit |
+
+**1. Fix first**
+- [ ] Ticket site (Big Game): show, tour and home pages are titled "Admin", with no description, canonical, share image or event data, and there is no robots.txt or working sitemap
+- [ ] Remove the TEST shows (they are in our event data for Google, with prices) and turn test mode off
+- [ ] Connect Search Console for both domains, submit sitemaps, record the starting point
+- [ ] Check "first stand-up comedy open mic in Nepal" (description + Person data): press describes earlier open mics
+- [ ] Homepage: say "Stand-up comedian in Nepal" in the title and the main heading; H1 is only "Aayush who?"
+- [ ] `/bits`: heading "Nepali stand-up comedy"; untick the duplicate Newar video
+- [ ] Person data: photo, Devanagari name, IMDb; one shared id across pages. Apex redirect 307 -> 308 (Vercel)
+
+**2. New pages (Aayush supplies facts and voice)**
+- [ ] `/who`: bio, TV, specials, press
+- [ ] `/stand-up-comedy-in-nepal`: an insider's guide to the scene, venues, open mics and other comedians
+- [ ] `/book`: formats, past clients, how booking works
+- [ ] One page per special: `/mujibaad` first
+- [ ] Bit pages: a real paragraph and a transcript each
+
+**3. Links in**
+- [ ] Every YouTube description links to its bit page; site link on the channel, IMDb, Facebook, Instagram, TikTok
+- [ ] Ask venues, Comedy Circle, co-performers and past press to link; pitch the tour to the press with the site link
+
+**4. Review monthly in Search Console**; improve the pages sitting in positions 5-20 first.
+
 ### LNBF page (2026-12-16)
 Decided: LNBF signups join Aayush's own list; the page is in English with Romanized Nepali sub-headings; no live recordings. No public vote counts.
 - [x] `/lnbf` landing page: logo, signup, promo videos each with a question, "What should we talk about next?" form (topic, guest, anonymous story, "we stopped being friends because…"), WhatsApp share, its own share image
