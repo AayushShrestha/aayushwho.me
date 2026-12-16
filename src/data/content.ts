@@ -212,7 +212,40 @@ export const lnbf = {
     spotify: null as string | null,
     instagram: null as string | null,
   },
+  // The signup dialog when it's opened from an LNBF button (it's the same list).
+  signup: {
+    heading: "Know when",
+    headingAccent: "it's out.",
+    body: "I'll tell you when the first episode is up. It's the same list I use for my shows, so you'll also get tickets 48 hours before everyone else.",
+    doneBody: "You'll hear from me when the first episode is up.",
+  },
+  // Romanized Nepali sub-headings (`ne`) are DRAFTS. Aayush and Yozana to check.
+  settle: {
+    heading: "Let us settle it.",
+    ne: "Jhagada timro, faisala hamro.",
+    body: "A friend, an ex, your family, a group chat. Tell us what happened and we'll decide who's right.",
+    label: "What happened?",
+    nameLabel: "What should we call you? (optional)",
+    nameHint: "Leave it empty to stay anonymous.",
+    rule: "We might read this out on the show. Leave out real names, theirs and yours.",
+    submit: "Send it",
+    doneHeading: "Got it.",
+    doneBody: "If we pick yours, you'll hear it on the show.",
+    again: "Send another one",
+  },
+  promosCopy: { heading: "Who's right?", ne: "Ko sahi, ko galat?", cta: "Tell us your side" },
+  // Promo videos, shown in this order. The section stays hidden while this is empty.
+  // `question` is what the two of you argue about; answers arrive in the Inbox with it on top.
+  // { youtubeId: "XXXXXXXXXXX", question: "Can you stay friends with an ex?", vertical: true }
+  promos: [] as LnbfPromo[],
+  share: {
+    heading: "Thinking of someone?",
+    ne: "Usailai pathaideu.",
+    cta: "Send it on WhatsApp",
+    message: "Let's not be friends. https://www.aayushwho.me/lnbf",
+  },
 };
+export type LnbfPromo = { youtubeId: string; question: string; vertical: boolean };
 
 // Pages behind the bio link on each platform (/ig, /tt, /yt). Each one is tracked
 // separately: add "ig", "tt", "yt" to BIG_GAME_LINKS.

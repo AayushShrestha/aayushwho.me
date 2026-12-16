@@ -1,6 +1,6 @@
 import { clientIp, postToBigGame } from "@/lib/biggame";
 
-// Booking requests and heckles → Big Game's Inbox.
+// Booking requests, heckles and podcast stories → Big Game's Inbox.
 export async function POST(request: Request) {
   const b = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!b) return Response.json({ error: "Invalid request" }, { status: 400 });
@@ -9,6 +9,11 @@ export async function POST(request: Request) {
   const kind = str("kind");
   if (kind !== "booking" && kind !== "heckle" && kind !== "question")
     return Response.json({ error: "Invalid request" }, { status: 400 });
+  // The Inbox doesn't show `source`, so podcast stories say what they are in the message.
+  const podcast = b.topic === "lnbf";
+  const about = str("about")?.slice(0, 200);
+  const text = str("message")?.trim() ?? "";
+  const message = podcast && text ? `[LNBF]${about ? ` ${about}` : ""}\n\n${text}` : text;
   const r = await postToBigGame("inquiries", {
     kind,
     name: str("name"),
@@ -17,8 +22,8 @@ export async function POST(request: Request) {
     organisation: str("organisation"),
     place: str("place"),
     eventDate: str("eventDate"),
-    message: str("message") ?? "",
-    source: "aayushwho.me",
+    message,
+    source: podcast ? "aayushwho.me/lnbf" : "aayushwho.me",
     clientIp: clientIp(request),
   });
   if (r.status === 201) return Response.json({ ok: true });

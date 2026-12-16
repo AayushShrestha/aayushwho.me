@@ -100,8 +100,12 @@ export function clientIp(request: Request) {
 export function linkFor(placement: string): string | undefined {
   try {
     const map = JSON.parse(process.env.BIG_GAME_LINKS ?? "{}") as Record<string, string>;
-    // Bit pages share one code ("bits"); the bit itself travels in utm_content on tickets.
-    return map[placement] ?? (placement.startsWith("bit-") ? map.bits : undefined);
+    // Bit pages share one code ("bits"; the bit itself travels in utm_content on tickets),
+    // and so do the buttons on the podcast page ("lnbf").
+    if (map[placement]) return map[placement];
+    if (placement.startsWith("bit-")) return map.bits;
+    if (placement.startsWith("lnbf-")) return map.lnbf;
+    return undefined;
   } catch {
     return undefined;
   }

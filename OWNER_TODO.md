@@ -50,6 +50,13 @@ Big Game can show popup vs bar vs contact section vs video links separately.
 - **Photos:** the Drive has 724×1086 exports. The full-resolution originals of photos #27, #31, #36 would look sharper on phones.
 - **Specials posters** (still all `mujibaad.png`) and **LNBF** links, artwork and launch date.
 
+## 3c. Let's Not Be Friends
+
+- **Promos:** send each YouTube link with its question, or add them to `lnbf.promos` in `content.ts`.
+- **Check the Romanized Nepali lines** (`ne` in `lnbf`) and the tagline with Yozana. They're drafts.
+- **At launch:** set `lnbf.links` (YouTube, Spotify, Instagram). The "Tell me when it's out" button becomes the platform buttons.
+- **Stories** arrive in Big Game → Inbox → Questions, starting with `[LNBF]`. Never read real names out.
+
 ## 4. Check the Inbox regularly
 
 Booking requests and Heckle Box messages now land in Big Game → **Inbox** (not email).

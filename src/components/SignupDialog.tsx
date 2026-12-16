@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { listSizeLabel, type SignupSettings } from "@/lib/biggame";
 import Modal from "./Modal";
 import SignupForm from "./SignupForm";
-import { pressQuote, signupCopy, signupReward } from "@/data/content";
+import { lnbf, pressQuote, signupCopy, signupReward } from "@/data/content";
 
 const EVENT = "aw:open-signup";
 const DISMISSED = "aw_signup_dismissed_at";
@@ -125,6 +125,8 @@ export default function SignupDialog({
     if (!joined) store.set(DISMISSED, String(Date.now()));
   };
 
+  const copy = placement.startsWith("lnbf") ? lnbf.signup : signupCopy;
+
   return (
     <Modal open={open} onClose={close} title="Get on the list">
       {settings && (
@@ -132,14 +134,14 @@ export default function SignupDialog({
           {!joined && (
             <div className="mb-6 pr-6">
               <p className="font-display text-5xl leading-none">
-                {signupCopy.heading} <em className="text-accent">{signupCopy.headingAccent}</em>
+                {copy.heading} <em className="text-accent">{copy.headingAccent}</em>
               </p>
               {listSizeLabel(settings.listSize) && (
                 <p className="mt-3 text-sm font-semibold text-accent">
                   {listSizeLabel(settings.listSize)} people already on it
                 </p>
               )}
-              <p className="mt-3 text-ink-soft">{signupCopy.body}</p>
+              <p className="mt-3 text-ink-soft">{copy.body}</p>
               {signupReward.videoId && (
                 <p className="mt-3 text-sm font-semibold">
                   {signupReward.promise}
@@ -151,7 +153,7 @@ export default function SignupDialog({
               </p>
             </div>
           )}
-          <SignupForm key={placement} settings={settings} placement={placement} onDone={() => setJoined(true)} />
+          <SignupForm key={placement} settings={settings} placement={placement} doneBody={copy.doneBody} onDone={() => setJoined(true)} />
         </>
       )}
     </Modal>

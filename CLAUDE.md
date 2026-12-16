@@ -58,7 +58,7 @@ Instrument Serif has no Devanagari: Nepali script falls back to Noto Serif Devan
 
 - `/`: Hero ("Aayush who?", next show near the visitor via `/api/geo` + `lib/nearest.ts`) → Tours → Showcase → InnerCircleBar → Specials → Lnbf → PPV → Connectivity → Footer.
 - `/ig`, `/tt`, `/yt`: bio-link landing pages (`components/BioLanding.tsx`), `noindex`, every button tagged with the platform.
-- `/lnbf`: the podcast, Let's Not Be Friends.
+- `/lnbf`: the podcast, Let's Not Be Friends, in its own identity (blue, `.font-lnbf` = Londrina Solid, loaded only there). All copy, platform links and promos are in `lnbf` in `content.ts`. `LnbfStories.tsx` holds the promo videos (hidden while `promos` is empty) and the anonymous story form; stories go to Big Game's Inbox as a `question` whose message starts with `[LNBF] <promo question>`. Buttons use `lnbf*` placements, which get their own signup dialog copy and fall back to the `lnbf` link code.
 - `src/data/bits.ts`: the full stand-up videos from the YouTube playlist `PLAYLIST` (not shorts, not every upload), each with `on`, `slug`, `title`, `about`, `special`. `npm run sync-bits` adds new playlist videos (RSS without a key, or the YouTube Data API with `YOUTUBE_API_KEY`, which also fills lengths) and never touches existing entries.
 - Bit pages: `src/app/[bit]/page.tsx` (`/<slug>`, static, `dynamicParams=false`; VideoObject + BreadcrumbList JSON-LD, nearest show, signup, "Watch next" from `suggestionsFor` in `src/lib/bits.ts`) and the index `src/app/bits/page.tsx`. Signup placement `bit-<slug>`; `linkFor` falls back to the `bits` code. `sitemap.ts` and `robots.ts` list them. Canonical host is `https://www.aayushwho.me` (the apex redirects there).
 

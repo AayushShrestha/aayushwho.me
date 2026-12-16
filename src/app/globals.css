@@ -59,3 +59,8 @@ body {
   z-index: 60;
   mix-blend-mode: multiply;
 }
+
+/* LNBF headings; the font is loaded by app/lnbf/page.tsx. */
+.font-lnbf {
+  font-family: var(--font-londrina), var(--font-inter), sans-serif;
+}

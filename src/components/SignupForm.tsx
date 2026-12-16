@@ -14,10 +14,12 @@ const OTHER = "other";
 export default function SignupForm({
   settings,
   placement,
+  doneBody = signupCopy.doneBody,
   onDone,
 }: {
   settings: SignupSettings;
   placement: string;
+  doneBody?: string;
   onDone?: () => void;
 }) {
   const [v, setV] = useState({
@@ -69,7 +71,7 @@ export default function SignupForm({
         <p className="font-display text-5xl">
           {signupCopy.doneHeading} <em className="text-accent">{signupCopy.doneHeadingAccent}</em>
         </p>
-        <p className="text-ink-soft">{signupCopy.doneBody}</p>
+        <p className="text-ink-soft">{doneBody}</p>
         {signupReward.videoId && (
           <div className="space-y-2 border-t border-line pt-4">
             <p className="text-sm font-semibold text-accent">{signupReward.doneHeading}</p>
