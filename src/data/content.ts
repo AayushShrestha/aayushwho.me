@@ -262,7 +262,15 @@ export const lnbf = {
     heading: "Follow us.",
     ne: "Sathi nabhae pani follow garna milcha.",
     hosts: [
-      { name: "Yozana", links: [] as SocialLink[] }, // Aayush to supply her accounts
+      {
+        name: "Yozana",
+        links: [
+          { platform: "Instagram", href: "https://www.instagram.com/yoznaamagar/", icon: "instagram" },
+          { platform: "YouTube", href: "https://www.youtube.com/@YozanaThapaMagar", icon: "youtube" },
+          { platform: "TikTok", href: "https://www.tiktok.com/@yoznaamagar", icon: "tiktok" },
+          { platform: "Facebook", href: "https://www.facebook.com/yoznaa.thapamagar", icon: "facebook" },
+        ],
+      },
       { name: "Aayush", links: socialLinks },
     ],
   },
