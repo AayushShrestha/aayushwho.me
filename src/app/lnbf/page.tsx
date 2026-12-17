@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Londrina_Solid } from "next/font/google";
-import Image from "next/image";
 import Footer from "@/components/Footer";
 import { btn } from "@/components/fields";
 import { Listen } from "@/components/Lnbf";
+import LnbfLogo from "@/components/LnbfLogo";
 import LnbfTalk from "@/components/LnbfTalk";
 import SignupDialog from "@/components/SignupDialog";
 import SocialIcon from "@/components/SocialIcon";
@@ -39,7 +39,7 @@ export default async function LnbfPage() {
         <section className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 pb-20 pt-24 text-center md:pt-28">
           <h1 className="sr-only">{lnbf.name}</h1>
           <div className="relative aspect-[1400/788] w-full max-w-2xl">
-            <Image src="/images/lnbf-main.webp" alt="" fill priority sizes="(max-width: 768px) 95vw, 672px" className="object-contain" />
+            <LnbfLogo sizes="(max-width: 768px) 95vw, 672px" />
           </div>
           <p className="max-w-xl text-xl font-medium leading-relaxed">
             A podcast with {lnbf.hosts}. {lnbf.tagline}
