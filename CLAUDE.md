@@ -6,7 +6,7 @@ Personal website for Aayush Shrestha, stand-up comedian. It exists to **convert*
 
 ## Tech Stack (Critical Versions)
 
-- **Next.js 16.2.1** — Has breaking changes from earlier versions. Before writing routing, data-fetching, or layout code, read `node_modules/next/dist/docs/`. Do not assume Next.js 13/14/15 conventions.
+- **Next.js 16.4.5** — Has breaking changes from earlier versions. Before writing routing, data-fetching, or layout code, read `node_modules/next/dist/docs/`. Do not assume Next.js 13/14/15 conventions.
 - **React 19.2.4** — App Router uses React canary with Server Components support
 - **Tailwind CSS v4** — Uses `@tailwindcss/postcss`. No `tailwind.config.js`. Theme defined in `globals.css` via `@theme inline {}`. Do not look for a config file.
 - **Framer Motion 12** — Used for all animations
