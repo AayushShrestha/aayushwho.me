@@ -135,7 +135,9 @@ One page per kind of search:
 ### LNBF page (2026-12-16)
 Decided: LNBF signups join Aayush's own list; the page is in English with Romanized Nepali sub-headings; no live recordings. No public vote counts.
 - [x] `/lnbf` landing page: logo, signup, promo videos each with a question, "What should we talk about next?" form (topic, guest, anonymous story, "we stopped being friends because…"), WhatsApp share, its own share image
-- [ ] **Signup consent must cover the podcast.** Big Game's wording is "Email me when Aayush announces a show near me", so nobody has agreed to podcast (or new-video) emails. Needs a new consent version in Big Game
+- [x] **Signup consent covers the podcast** (2026-12-18, Big Game 0065): podcast buttons use a short signup (email or mobile, no city) with its own wording, "Tell me when a new Let's Not Be Friends episode is out, and when Aayush announces shows."
+- [x] **Team Aayush vs Team Yozana** (2026-12-18): joining = signing up; Big Game tags `lnbf-team-aayush`/`-yozana` (last pick wins). The bar is the real split, 50–50 until 30 people pick; no numbers shown (Aayush asked for the bar)
+- [x] After "Send it" on the talk form, the signup pops up (not for people already signed up on this browser)
 - [ ] Add the promos and, at launch, the platform links
 - [ ] "Aayush or Yozana?": pick a side on each promo; result revealed in the episode
 - [ ] Episode pages, like the bit pages, once episodes are out, with "What did we get wrong?"
@@ -146,7 +148,7 @@ Decided: LNBF signups join Aayush's own list; the page is in English with Romani
 - [x] Bits = the stand-up playlist (full sets), not channel uploads (2026-12-11)
 - [x] `/<bit-slug>` page, SEO first: title/description/canonical/OG video, VideoObject + Breadcrumb JSON-LD, sitemap; nearest show; signup; "Watch next" (4: same special, then newest); `/bits` index
 - [ ] Show the special + length on bit pages once `special` is set and sync has run with an API key
-- [ ] **"Get the next one first"**: signup to be told when a new bit is uploaded. **Staff send the message by hand** (decided 2026-12-11) as a Big Game campaign to those signups. Needs one Big Game change: the public signup API takes a tag (e.g. `new-videos`), so a segment can select them (segments already filter by tag; a tracked link alone only records the first touch)
+- [ ] **"Get the next one first"**: signup to be told when a new bit is uploaded. **Staff send the message by hand** (decided 2026-12-11) as a Big Game campaign to those signups. Big Game's short signup now takes tags (0065), so this can tag `new-videos` (segments already filter by tag; a tracked link alone only records the first touch)
 - [ ] Per-bit tracked link so Big Game reports signups and tickets by bit (placements `bit-<slug>` already sent; today they all use the `bits` code)
 - [ ] Reel captions and Linktree auto-replies point to bit pages
 

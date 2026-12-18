@@ -5,10 +5,11 @@ import { btn } from "@/components/fields";
 import { Listen } from "@/components/Lnbf";
 import LnbfLogo from "@/components/LnbfLogo";
 import LnbfTalk from "@/components/LnbfTalk";
+import LnbfTeams from "@/components/LnbfTeams";
 import SignupDialog from "@/components/SignupDialog";
 import SocialIcon from "@/components/SocialIcon";
 import { lnbf } from "@/data/content";
-import { getSiteFeed } from "@/lib/biggame";
+import { getSiteFeed, shortSignupFor, type SiteFeed } from "@/lib/biggame";
 
 export const revalidate = 300;
 
@@ -31,8 +32,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: lnbf.name, description, images: [image.url] },
 };
 
+/** Team Aayush's share of everyone who picked a side; 50 until enough have. */
+function aayushShare(feed: SiteFeed | null) {
+  const a = feed?.tagCounts?.["lnbf-team-aayush"] ?? 0;
+  const y = feed?.tagCounts?.["lnbf-team-yozana"] ?? 0;
+  return a + y < lnbf.teams.minPicks ? 50 : Math.round((a / (a + y)) * 100);
+}
+
 export default async function LnbfPage() {
-  const feed = await getSiteFeed();
+  const feed = await getSiteFeed("lnbf-team-");
+  const short = shortSignupFor(feed, lnbf.consentVersion);
   return (
     <>
       <main className={`${londrina.variable} relative z-10 w-full bg-lnbf-blue text-ink`}>
@@ -52,6 +61,8 @@ export default async function LnbfPage() {
             <Listen placement="lnbf-page" />
           </div>
         </section>
+
+        {short && <LnbfTeams aayushShare={aayushShare(feed)} />}
 
         <LnbfTalk />
 
@@ -98,7 +109,7 @@ export default async function LnbfPage() {
         </section>
       </main>
       <Footer />
-      <SignupDialog settings={feed?.signup ?? null} fallbackUrl={feed?.org.publicUrl ?? "https://tour.aayushwho.me"} auto={false} />
+      <SignupDialog settings={feed?.signup ?? null} short={short} fallbackUrl={feed?.org.publicUrl ?? "https://tour.aayushwho.me"} auto={false} />
     </>
   );
 }

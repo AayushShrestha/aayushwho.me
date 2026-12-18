@@ -8,6 +8,7 @@ export async function POST(request: Request) {
   if (b.website) return Response.json({ ok: true, referralUrl: null });
 
   const str = (k: string) => (typeof b[k] === "string" ? (b[k] as string) : undefined);
+  if (b.short === true) return shortSignup(b, str, request);
   if (b.consent !== true)
     return Response.json(
       { error: "Tick the box so we can tell you about shows.", fields: { consent: "Tick the box so we can tell you about shows." } },
@@ -41,4 +42,47 @@ export async function POST(request: Request) {
         ? "Something broke on our side. Try again in a minute."
         : String(r.body.error ?? "Something went wrong");
   return Response.json({ error, fields: r.body.fields ?? {} }, { status: r.status >= 500 ? 502 : r.status });
+}
+
+const TEAMS = ["aayush", "yozana"] as const;
+
+/**
+ * The podcast page's signup (Big Game 0065): one field that is an email or a
+ * mobile number, no city. Picking a team tags the contact and drops the other team.
+ */
+async function shortSignup(
+  b: Record<string, unknown>,
+  str: (k: string) => string | undefined,
+  request: Request,
+) {
+  const consentError = "Tick the box so we can tell you when there's a new episode.";
+  if (b.consent !== true) return Response.json({ error: consentError, fields: { consent: consentError } }, { status: 400 });
+  const contact = (str("contact") ?? "").trim();
+  const isEmail = contact.includes("@");
+  const team = TEAMS.find((t) => t === str("team"));
+  const placement = str("placement") ?? "lnbf";
+  const r = await postToBigGame("signups", {
+    short: true,
+    name: str("name")?.trim() || undefined,
+    email: isEmail ? contact : undefined,
+    phone: isEmail || !contact ? undefined : contact,
+    consent: true,
+    consentVersion: str("consentVersion") ?? "",
+    tags: team ? [`lnbf-team-${team}`] : undefined,
+    untag: team ? TEAMS.filter((t) => t !== team).map((t) => `lnbf-team-${t}`) : undefined,
+    link: linkFor(placement),
+    clientIp: clientIp(request),
+  });
+  if (r.status === 200 || r.status === 201) return Response.json({ ok: true });
+  const f = (r.body.fields ?? {}) as Record<string, string>;
+  const error =
+    r.status === 409
+      ? "This form is out of date. Refresh the page and try again."
+      : r.status >= 500
+        ? "Something broke on our side. Try again in a minute."
+        : String(r.body.error ?? "Something went wrong");
+  const fields: Record<string, string> = {};
+  if (f.email || f.phone) fields.contact = f.email ?? f.phone;
+  if (f.name) fields.name = f.name;
+  return Response.json({ error, fields }, { status: r.status >= 500 ? 502 : r.status });
 }

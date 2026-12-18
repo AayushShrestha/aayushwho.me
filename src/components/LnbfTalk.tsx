@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { lnbf } from "@/data/content";
 import JoinButton from "./JoinButton";
+import { openSignup, signedUp } from "./SignupDialog";
 import { btn, Field, Honeypot, Input, Textarea } from "./fields";
 
 const { talk, promos, promosCopy } = lnbf;
@@ -58,6 +59,8 @@ export default function LnbfTalk() {
       setV(EMPTY);
       setAbout(null);
       setStatus("done");
+      // Ask once more, while they're keen: hear when it's on the show.
+      if (!signedUp()) window.setTimeout(() => openSignup("lnbf-sent"), 600);
     } catch (err) {
       setError(err instanceof TypeError ? "No connection. Try again." : (err as Error).message);
       setStatus("idle");

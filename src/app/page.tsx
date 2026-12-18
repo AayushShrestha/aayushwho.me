@@ -8,7 +8,8 @@ import Lnbf from "@/components/Lnbf";
 import Footer from "@/components/Footer";
 import Connectivity from "@/components/Connectivity";
 import SignupDialog from "@/components/SignupDialog";
-import { getSiteFeed, type Show } from "@/lib/biggame";
+import { getSiteFeed, shortSignupFor, type Show } from "@/lib/biggame";
+import { lnbf } from "@/data/content";
 import { person, SITE } from "@/lib/bits";
 
 // Shows come from Big Game; the page is rebuilt at most every 5 minutes.
@@ -95,6 +96,7 @@ export default async function Home() {
       <Footer />
       <SignupDialog
         settings={feed?.signup ?? null}
+        short={shortSignupFor(feed, lnbf.consentVersion)}
         fallbackUrl={feed?.org.publicUrl ?? "https://tour.aayushwho.me"}
       />
     </>

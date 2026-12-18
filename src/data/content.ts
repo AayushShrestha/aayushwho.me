@@ -214,12 +214,39 @@ export const lnbf = {
     spotify: null as string | null,
     instagram: null as string | null,
   },
-  // The signup dialog when it's opened from an LNBF button (it's the same list).
+  // The signup dialog when it's opened from an LNBF button: email or phone, no
+  // city (Big Game 0065). It's the same list as the shows, and the tick box says so.
+  consentVersion: "lnbf-v1",
   signup: {
     heading: "Know when",
     headingAccent: "it's out.",
-    body: "I'll tell you when the first episode is up. It's the same list I use for my shows, so you'll also get tickets 48 hours before everyone else.",
-    doneBody: "You'll hear from me when the first episode is up.",
+    body: "We'll tell you when a new episode is out. It's the same list as Aayush's shows, so you'll hear about those too.",
+    doneBody: "You'll hear from us when a new episode is out.",
+    // After "Send it" on the talk form.
+    sentHeading: "Want to hear",
+    sentHeadingAccent: "if we use it?",
+    sentBody: "Sign up and we'll tell you when a new episode is out.",
+    contactLabel: "Email or mobile number",
+    contactHint: "Outside Nepal? Start a number with + and your country code.",
+    nameLabel: "Name (optional)",
+    submit: "Tell me",
+  },
+  // Team Aayush vs Team Yozana. The bar is the real split of everyone who picked a
+  // side, but it stays 50–50 until 30 have. No numbers are shown. `ne` is a DRAFT.
+  teams: {
+    heading: "Whose side are you on?",
+    ne: "Timi kasko side ma?",
+    body: "Pick a team. You'll hear when a new episode is out.",
+    minPicks: 30,
+    sides: [
+      { id: "aayush", name: "Aayush", cta: "Join Team Aayush" },
+      { id: "yozana", name: "Yozana", cta: "Join Team Yozana" },
+    ],
+    dialogHeading: "Team",
+    dialogBody: "Sign up to join. You'll hear when a new episode is out.",
+    joined: "You're on Team",
+    switchCta: "Switch",
+    doneBody: "Welcome to the team. You'll hear from us when a new episode is out.",
   },
   // Romanized Nepali sub-headings (`ne`) are DRAFTS. Aayush and Yozana to check.
   // The "make the next episode" form. One option at a time; `id`s are what

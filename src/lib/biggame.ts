@@ -45,9 +45,16 @@ export function listSizeLabel(n: number | null | undefined): string | null {
   return `${(Math.floor(n / step) * step).toLocaleString("en-US")}+`;
 }
 
+/** The short signup's frozen wording (email or phone, no city; Big Game 0065). */
+export type ShortSignup = { consentVersion: string; consentText: string };
+
 export type SiteFeed = {
   org: { name: string; publicUrl: string | null };
   signup: SignupSettings | null;
+  /** Frozen wordings by version. Optional: older Big Game versions don't send it. */
+  shortSignup?: Record<string, string> | null;
+  /** Contacts per tag, only when asked for with a prefix. */
+  tagCounts?: Record<string, number>;
   shows: Show[];
   tours: Tour[];
   generatedAt: string;
@@ -56,11 +63,15 @@ export type SiteFeed = {
 const base = () => process.env.BIG_GAME_URL?.replace(/\/$/, "");
 const key = () => process.env.BIG_GAME_API_KEY;
 
-/** Shows, tours and signup settings. Cached for 5 minutes; null if Big Game is unreachable. */
-export async function getSiteFeed(): Promise<SiteFeed | null> {
+/**
+ * Shows, tours and signup settings. Cached for 5 minutes; null if Big Game is
+ * unreachable. `tagPrefix` adds contact counts per tag (e.g. the LNBF teams).
+ */
+export async function getSiteFeed(tagPrefix?: string): Promise<SiteFeed | null> {
   if (!base() || !key()) return null;
   try {
-    const res = await fetch(`${base()}/api/v1/site`, {
+    const query = tagPrefix ? `?tags=${encodeURIComponent(tagPrefix)}` : "";
+    const res = await fetch(`${base()}/api/v1/site${query}`, {
       headers: { Authorization: `Bearer ${key()}` },
       next: { revalidate: 300, tags: ["biggame"] },
     });
@@ -69,6 +80,12 @@ export async function getSiteFeed(): Promise<SiteFeed | null> {
   } catch {
     return null;
   }
+}
+
+/** The wording for a short signup, if Big Game offers this version. */
+export function shortSignupFor(feed: SiteFeed | null, version: string): ShortSignup | null {
+  const text = feed?.shortSignup?.[version];
+  return feed?.signup && text ? { consentVersion: version, consentText: text } : null;
 }
 
 /** POST to Big Game. Returns the status and parsed body (or a 502 when unreachable). */

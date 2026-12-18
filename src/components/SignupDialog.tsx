@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { listSizeLabel, type SignupSettings } from "@/lib/biggame";
+import { listSizeLabel, type ShortSignup, type SignupSettings } from "@/lib/biggame";
 import Modal from "./Modal";
+import ShortSignupForm, { type Team } from "./ShortSignupForm";
 import SignupForm from "./SignupForm";
 import { lnbf, pressQuote, signupCopy, signupReward } from "@/data/content";
 
@@ -12,8 +13,13 @@ const SIGNED_UP = "aw_signed_up";
 const QUIET_DAYS = 14;
 
 /** Open the early-access dialog from anywhere (buttons pass where they are). */
-export function openSignup(placement: string) {
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: { placement } }));
+export function openSignup(placement: string, team?: Team) {
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { placement, team } }));
+}
+
+/** Already on the list, on this browser. */
+export function signedUp() {
+  return store.get(SIGNED_UP) === "1";
 }
 
 const store = {
@@ -39,32 +45,41 @@ const store = {
  */
 export default function SignupDialog({
   settings,
+  short = null,
   fallbackUrl,
   auto = true,
 }: {
   settings: SignupSettings | null;
+  /** The podcast's email-or-phone signup; podcast buttons ("lnbf…") use it when set. */
+  short?: ShortSignup | null;
   fallbackUrl: string | null;
   /** Open on its own (timer, scroll, exit intent). Off on short pages that already ask. */
   auto?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState("popup");
+  const [team, setTeam] = useState<Team | undefined>();
   const [joined, setJoined] = useState(false);
 
   const show = useCallback(
-    (where: string) => {
+    (where: string, pick?: Team) => {
       if (!settings) {
         if (fallbackUrl) window.open(fallbackUrl, "_blank", "noopener");
         return;
       }
       setPlacement(where);
+      setTeam(pick);
+      setJoined(false);
       setOpen(true);
     },
     [settings, fallbackUrl],
   );
 
   useEffect(() => {
-    const onOpen = (e: Event) => show((e as CustomEvent<{ placement: string }>).detail?.placement ?? "button");
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<{ placement: string; team?: Team }>).detail;
+      show(d?.placement ?? "button", d?.team);
+    };
     window.addEventListener(EVENT, onOpen);
     // ?join (e.g. aayushwho.me/?join from a video) opens it straight away.
     const t = new URLSearchParams(window.location.search).has("join")
@@ -125,7 +140,38 @@ export default function SignupDialog({
     if (!joined) store.set(DISMISSED, String(Date.now()));
   };
 
-  const copy = placement.startsWith("lnbf") ? lnbf.signup : signupCopy;
+  const podcast = placement.startsWith("lnbf");
+  if (podcast && short) {
+    const side = lnbf.teams.sides.find((s) => s.id === team);
+    const sent = placement === "lnbf-sent";
+    const [heading, accent, body] = side
+      ? [lnbf.teams.dialogHeading, `${side.name}.`, lnbf.teams.dialogBody]
+      : sent
+        ? [lnbf.signup.sentHeading, lnbf.signup.sentHeadingAccent, lnbf.signup.sentBody]
+        : [lnbf.signup.heading, lnbf.signup.headingAccent, lnbf.signup.body];
+    return (
+      <Modal open={open} onClose={close} title={side ? `Join Team ${side.name}` : "Get on the list"}>
+        {!joined && (
+          <div className="mb-6 pr-6">
+            <p className="font-display text-5xl leading-none">
+              {heading} <em className="text-accent">{accent}</em>
+            </p>
+            <p className="mt-3 text-ink-soft">{body}</p>
+          </div>
+        )}
+        <ShortSignupForm
+          key={`${placement}-${team ?? ""}`}
+          short={short}
+          placement={placement}
+          team={team}
+          doneBody={side ? lnbf.teams.doneBody : lnbf.signup.doneBody}
+          onDone={() => setJoined(true)}
+        />
+      </Modal>
+    );
+  }
+
+  const copy = podcast ? lnbf.signup : signupCopy;
 
   return (
     <Modal open={open} onClose={close} title="Get on the list">
