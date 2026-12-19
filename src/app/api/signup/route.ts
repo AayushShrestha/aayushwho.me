@@ -1,4 +1,5 @@
 import { clientIp, getSiteFeed, linkFor, postToBigGame } from "@/lib/biggame";
+import { clickFrom } from "@/lib/click";
 
 // Early-access list signup → Big Game (same consent and write path as its own signup page).
 export async function POST(request: Request) {
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
     consent: b.consent === true,
     consentVersion: str("consentVersion") ?? "",
     link: linkFor(placement),
+    click: clickFrom(request),
     clientIp: clientIp(request),
   });
   if (r.status === 200 || r.status === 201) {
@@ -71,6 +73,7 @@ async function shortSignup(
     tags: team ? [`lnbf-team-${team}`] : undefined,
     untag: team ? TEAMS.filter((t) => t !== team).map((t) => `lnbf-team-${t}`) : undefined,
     link: linkFor(placement),
+    click: clickFrom(request),
     clientIp: clientIp(request),
   });
   if (r.status === 200 || r.status === 201) return Response.json({ ok: true });
