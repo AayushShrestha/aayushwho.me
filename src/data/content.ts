@@ -236,11 +236,15 @@ export const lnbf = {
   teams: {
     heading: "Whose side are you on?",
     ne: "Timi kasko side ma?",
-    body: "Pick a team. You'll hear when a new episode is out.",
+    // Shown instead while Big Game can't take podcast signups (only the socials then).
+    followHeading: "Follow us.",
+    followNe: "Sathi nabhae pani follow garna milcha.",
+    body: "Pick a team and follow them. You'll hear when a new episode is out.",
     minPicks: 30,
+    // Left to right as in the logo. Heads are cut from the logo (~/Work/lnbf-motion/layers).
     sides: [
-      { id: "aayush", name: "Aayush", cta: "Join Team Aayush" },
-      { id: "yozana", name: "Yozana", cta: "Join Team Yozana" },
+      { id: "yozana", name: "Yozana", cta: "Join Team Yozana", head: "/images/lnbf-head-yozana.webp", headW: 342 },
+      { id: "aayush", name: "Aayush", cta: "Join Team Aayush", head: "/images/lnbf-head-aayush.webp", headW: 308 },
     ],
     dialogHeading: "Team",
     dialogBody: "Sign up to join. You'll hear when a new episode is out.",
@@ -284,10 +288,8 @@ export const lnbf = {
     heading: "Let's not be friends. Just subscribe.",
     ne: "Subscribe garyo ki nai?",
   },
-  // A host with no links stays hidden. Icons: instagram, youtube, tiktok, x, facebook.
+  // Each host's links, shown on their team card. Icons: instagram, youtube, tiktok, x, facebook.
   social: {
-    heading: "Follow us.",
-    ne: "Sathi nabhae pani follow garna milcha.",
     hosts: [
       {
         name: "Yozana",

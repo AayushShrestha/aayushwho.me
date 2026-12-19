@@ -62,7 +62,7 @@ export default async function LnbfPage() {
           </div>
         </section>
 
-        {short && <LnbfTeams aayushShare={aayushShare(feed)} />}
+        <LnbfTeams aayushShare={aayushShare(feed)} joinable={!!short} />
 
         <LnbfTalk />
 
@@ -74,29 +74,6 @@ export default async function LnbfPage() {
               <SocialIcon icon="youtube" className="h-7 w-7" />
               {lnbf.subscribe.cta}
             </a>
-          </div>
-        </section>
-
-        <section className="mx-auto flex max-w-5xl flex-col items-center px-5 pb-20 text-center md:px-12">
-          <h2 className={bigHeading}>{lnbf.social.heading}</h2>
-          <p lang="ne-Latn" className="mt-3 text-xl font-medium">{lnbf.social.ne}</p>
-          <div className="mt-8 flex w-full flex-wrap justify-center gap-5">
-            {lnbf.social.hosts
-              .filter((h) => h.links.length > 0)
-              .map((h) => (
-                <div key={h.name} className="flex w-full flex-col items-center gap-4 rounded-3xl bg-white px-4 py-8 md:max-w-md md:flex-1">
-                  <h3 className="font-lnbf text-4xl uppercase leading-none">{h.name}</h3>
-                  <ul className="flex flex-wrap justify-center gap-2">
-                    {h.links.map((l) => (
-                      <li key={l.platform}>
-                        <a href={l.href} {...external} aria-label={`${h.name} on ${l.platform}`} title={l.platform} className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-lnbf-red">
-                          <SocialIcon icon={l.icon} />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
           </div>
         </section>
 
